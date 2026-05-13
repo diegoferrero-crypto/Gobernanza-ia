@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha 01 — Arqueología de Software | i2T Software Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     SISTEMA VISUAL i2T — extraído del brandbook v2.0
+     Paleta cromática oficial + Manrope (sustituto OFL de Mont)
+     Compartido con Auditoría basada en Prompts (F02)
+     ============================================= */
+  :root {
+    --i2t-black:    #000000;
+    --i2t-dark:     #33414f;
+    --i2t-grey01:   #A6AAB3;
+    --i2t-grey02:   #DCDCDC;
+    --i2t-grey03:   #ECECEC;
+    --i2t-white:    #FFFFFF;
+    --i2t-copper01: #8B5041;
+    --i2t-copper02: #F1A38A;
+
+    --ink:          #111111;
+    --ink-muted:    #5a5a5a;
+    --ink-soft:     #8a8a8a;
+    --paper:        #FFFFFF;
+    --paper-soft:   #FAFAFA;
+    --paper-deep:   #F2F2F2;
+    --rule:         #D8D8D8;
+    --rule-soft:    #ECECEC;
+
+    --sans:  'Manrope', system-ui, -apple-system, sans-serif;
+    --mono:  'JetBrains Mono', Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0;
+    position: relative;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 56px 18px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .topbar .brand { display: flex; align-items: center; gap: 18px; }
+  .topbar .logo {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--i2t-black);
+    text-transform: none;
+  }
+  .topbar .logo em { color: var(--i2t-copper01); font-style: normal; }
+
+  .copper-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 56px;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .copper-bar .bar {
+    height: 3px;
+    flex: 0 0 320px;
+    background: var(--i2t-copper02);
+  }
+  .copper-bar .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .copper-bar .label strong {
+    color: var(--i2t-black);
+    font-weight: 500;
+    margin-left: 8px;
+  }
+
+  .hero {
+    padding: 64px 56px 56px;
+    position: relative;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .hero .eyebrow {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--i2t-copper01);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+    max-width: 14ch;
+    color: var(--i2t-black);
+  }
+  .hero h1 .accent { color: var(--i2t-copper01); font-weight: 700; }
+  .hero .deck {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 60ch;
+    margin-bottom: 36px;
+  }
+  .hero .badges {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px;
+    background: var(--paper-deep);
+    border: 0.5px solid var(--rule);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .badge.copper {
+    background: rgba(241, 163, 138, 0.18);
+    border-color: rgba(139, 80, 65, 0.35);
+    color: var(--i2t-copper01);
+  }
+  .badge::before {
+    content: '';
+    width: 5px; height: 5px;
+    background: currentColor; border-radius: 50%;
+    opacity: 0.7;
+  }
+  .hero .meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 0.5px solid var(--rule);
+  }
+  .hero .meta dt {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .hero .meta dd { font-size: 14px; color: var(--ink); font-weight: 500; }
+
+  .def {
+    padding: 36px 56px;
+    background: var(--paper-soft);
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .def-inner {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .def-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--i2t-copper01);
+    font-weight: 500;
+    padding-top: 6px;
+  }
+  .def-text {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 64ch;
+  }
+  .def-text .pull { color: var(--i2t-copper01); font-weight: 600; }
+
+  section {
+    padding: 56px 56px;
+    border-bottom: 0.5px solid var(--rule);
+    position: relative;
+  }
+  .sec-header {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 32px;
+    align-items: baseline;
+    margin-bottom: 36px;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+  }
+  .sec-title {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--i2t-black);
+  }
+  .sec-title .accent { color: var(--i2t-copper01); }
+  .sec-subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    max-width: 56ch;
+  }
+  .sec-body { display: grid; grid-template-columns: 100px 1fr; gap: 32px; }
+  .sec-body .content { max-width: 72ch; }
+  .sec-body p { margin-bottom: 16px; font-size: 15.5px; line-height: 1.65; color: var(--ink); }
+  .sec-body p.lead {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--i2t-black);
+    margin-bottom: 24px;
+    letter-spacing: -0.005em;
+  }
+
+  blockquote.pull {
+    margin: 28px 0;
+    padding: 20px 24px;
+    background: var(--paper-soft);
+    border-left: 3px solid var(--i2t-copper01);
+    font-family: var(--sans);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--i2t-black);
+    letter-spacing: -0.005em;
+  }
+
+  .scenarios { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+  .scenario {
+    padding: 18px 20px;
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+  }
+  .scenario .icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px;
+    background: var(--i2t-grey03);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--i2t-copper01);
+  }
+  .scenario h4 {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--i2t-black);
+    letter-spacing: -0.005em;
+  }
+  .scenario p {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ============ FASES L2B (7 fases en lugar de 4 pasos) ============ */
+  .phases {
+    margin-top: 20px;
+    border-top: 0.5px solid var(--rule);
+  }
+  .phase-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 120px;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 0.5px solid var(--rule);
+    align-items: baseline;
+  }
+  .phase-badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    color: var(--i2t-copper01);
+    font-weight: 600;
+    padding: 4px 10px;
+    background: rgba(241, 163, 138, 0.15);
+    border-radius: 4px;
+    display: inline-block;
+    width: fit-content;
+  }
+  .phase-main strong {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--i2t-black);
+    margin-bottom: 4px;
+    letter-spacing: -0.005em;
+  }
+  .phase-main span {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .phase-dur {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align: right;
+    letter-spacing: 0.05em;
+  }
+
+  /* ============ CHECKPOINTS L2B (los 5 puntos de control) ============ */
+  .checkpoints {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .cp-card {
+    padding: 14px 12px;
+    background: var(--paper-soft);
+    border: 0.5px solid var(--rule);
+    border-radius: 6px;
+    border-top: 2px solid var(--i2t-copper01);
+  }
+  .cp-card .cp-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--i2t-copper01);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .cp-card .cp-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--i2t-black);
+    line-height: 1.25;
+    margin-bottom: 6px;
+    letter-spacing: -0.005em;
+  }
+  .cp-card .cp-desc {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* ============ ENTREGABLES ============ */
+  .deliverables { margin-top: 12px; }
+  .del-row {
+    display: grid;
+    grid-template-columns: 36px 1fr 120px;
+    gap: 16px;
+    padding: 14px 16px;
+    border-top: 0.5px solid var(--rule);
+    align-items: baseline;
+  }
+  .del-row:last-child { border-bottom: 0.5px solid var(--rule); }
+  .del-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--i2t-copper01);
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  .del-main strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--i2t-black);
+    margin-bottom: 2px;
+    letter-spacing: -0.005em;
+  }
+  .del-main span {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .del-fmt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    text-align: right;
+    letter-spacing: 0.05em;
+  }
+
+  /* ============ PRUEBA DE USO ============ */
+  .proof {
+    margin-top: 12px;
+    border-top: 2px solid var(--i2t-black);
+    border-bottom: 2px solid var(--i2t-black);
+  }
+  .proof-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 150px;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 0.5px solid var(--rule);
+    align-items: baseline;
+  }
+  .proof-row:last-child { border-bottom: none; }
+  .proof-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--i2t-black);
+    letter-spacing: -0.01em;
+  }
+  .proof-desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .proof-metric {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--i2t-copper01);
+    text-align: right;
+    letter-spacing: 0.05em;
+    line-height: 1.7;
+  }
+  .proof-metric strong { font-weight: 600; display: block; }
+
+  /* ============ FRICCIÓN TECNOLÓGICA (3 niveles) ============ */
+  .friction {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .fric-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 70px;
+    gap: 20px;
+    padding: 16px 18px;
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: 6px;
+    align-items: center;
+  }
+  .fric-row.low { border-left: 3px solid #639922; }
+  .fric-row.mid { border-left: 3px solid var(--i2t-copper01); }
+  .fric-row.hi  { border-left: 3px solid #A32D2D; }
+  .fric-level {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .fric-row.low .fric-level { color: #3B6D11; }
+  .fric-row.mid .fric-level { color: var(--i2t-copper01); }
+  .fric-row.hi  .fric-level { color: #791F1F; }
+  .fric-tech {
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .fric-mult {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+  }
+  .fric-row.low .fric-mult { color: #3B6D11; }
+  .fric-row.mid .fric-mult { color: var(--i2t-copper01); }
+  .fric-row.hi  .fric-mult { color: #791F1F; }
+
+  /* ============ SIMULADOR INTERACTIVO ============ */
+  .simulator {
+    margin-top: 16px;
+    padding: 28px;
+    background: var(--paper-soft);
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+  }
+  .sim-header {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .sim-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--i2t-black);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .sim-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+  }
+  .sim-controls .ctrl {
+    margin-bottom: 18px;
+  }
+  .ctrl-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .opt-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .opt {
+    padding: 9px 8px;
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all .12s ease;
+    text-align: center;
+  }
+  .opt:hover { border-color: var(--i2t-grey01); }
+  .opt.sel {
+    background: var(--i2t-black);
+    border-color: var(--i2t-black);
+  }
+  .opt-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .opt.sel .opt-label { color: var(--paper); }
+  .opt-sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--ink-soft);
+    margin-top: 3px;
+    letter-spacing: 0.05em;
+  }
+  .opt.sel .opt-sub { color: var(--i2t-copper02); }
+
+  .opt-group.dos { grid-template-columns: repeat(2, 1fr); }
+
+  /* Resultado del simulador */
+  .sim-result { }
+  .level-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .level-pill.l1 { background: rgba(99,153,34,0.15); color: #3B6D11; }
+  .level-pill.l2 { background: rgba(139,80,65,0.15); color: var(--i2t-copper01); }
+  .level-pill.l3 { background: rgba(163,45,45,0.15); color: #791F1F; }
+  .sim-price {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--i2t-black);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .sim-mod {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+    letter-spacing: 0.05em;
+  }
+  .sim-table {
+    border-top: 0.5px solid var(--rule);
+    padding-top: 14px;
+  }
+  .sim-table-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 12.5px;
+  }
+  .sim-table-row .lab { color: var(--ink-muted); }
+  .sim-table-row .val {
+    font-family: var(--mono);
+    color: var(--i2t-black);
+    font-weight: 500;
+  }
+  .sim-pay {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 0.5px solid var(--rule);
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .sim-pay strong { color: var(--i2t-black); }
+  .sim-disclaimer {
+    margin-top: 16px;
+    font-size: 10.5px;
+    font-style: italic;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* ============ ALCANCE INCLUIDO / EXCLUIDO ============ */
+  .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .scope-col {
+    padding: 22px 22px;
+    background: var(--paper-soft);
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+  }
+  .scope-col.inc { border-left: 3px solid var(--i2t-copper01); }
+  .scope-col.exc { border-left: 3px solid var(--i2t-grey01); }
+  .scope-col h5 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .scope-col.inc h5 { color: var(--i2t-copper01); }
+  .scope-col.exc h5 { color: var(--ink-muted); }
+  .scope-item {
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 5px 0 5px 16px;
+    position: relative;
+    color: var(--ink);
+  }
+  .scope-col.inc .scope-item::before {
+    content: '+';
+    position: absolute; left: 0;
+    color: var(--i2t-copper01); font-weight: 600;
+  }
+  .scope-col.exc .scope-item { color: var(--ink-muted); }
+  .scope-col.exc .scope-item::before {
+    content: '−';
+    position: absolute; left: 0;
+    color: var(--ink-soft);
+  }
+
+  /* ============ BLOQUE FALSACIÓN ============ */
+  .falsation {
+    background: var(--i2t-black);
+    color: var(--paper);
+    padding: 36px 40px;
+    margin-top: 16px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .falsation .stamp {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--i2t-copper02);
+    letter-spacing: 0.25em;
+    font-weight: 500;
+  }
+  .falsation p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--paper);
+    margin-bottom: 16px;
+    font-weight: 300;
+    max-width: 64ch;
+  }
+  .falsation p:last-child { margin-bottom: 0; }
+  .falsation strong { color: var(--i2t-copper02); font-weight: 600; }
+  .falsation .closing {
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--paper);
+    margin-top: 12px;
+    border-top: 0.5px solid rgba(255,255,255,0.18);
+    padding-top: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ============ NO-AULA CIERRE ============ */
+  .noaula {
+    margin-top: 12px;
+    padding: 32px 36px;
+    background: var(--paper-soft);
+    border: 0.5px solid var(--rule);
+    border-radius: 4px;
+    border-top: 3px solid var(--i2t-copper01);
+  }
+  .noaula .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--i2t-copper01);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .noaula .principle {
+    font-family: var(--sans);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--i2t-black);
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+    max-width: 56ch;
+  }
+  .noaula p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 12px;
+    max-width: 64ch;
+  }
+  .noaula p:last-child { margin-bottom: 0; }
+
+  /* ============ COLOFÓN ============ */
+  .colophon {
+    padding: 40px 56px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 28px;
+    background: var(--paper-soft);
+    border-top: 2px solid var(--i2t-black);
+  }
+  .colophon h6 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .colophon .text { font-size: 13px; line-height: 1.55; color: var(--ink-muted); }
+  .colophon .text strong { color: var(--i2t-black); font-weight: 600; }
+
+  /* Líneas verticales decorativas */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 18px;
+    width: 1px;
+    background: var(--rule-soft);
+    pointer-events: none;
+  }
+  .page::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 38px;
+    width: 1px;
+    background: var(--rule-soft);
+    pointer-events: none;
+  }
+
+  @media (max-width: 880px) {
+    .topbar, .copper-bar, .hero, .def, section, .colophon { padding-left: 24px; padding-right: 24px; }
+    .topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .hero h1 { font-size: 42px; }
+    .hero .meta { grid-template-columns: 1fr 1fr; }
+    .sec-header, .sec-body { grid-template-columns: 1fr; gap: 12px; }
+    .sec-title { font-size: 28px; }
+    .scenarios, .scope-grid, .checkpoints { grid-template-columns: 1fr; }
+    .phase-row { grid-template-columns: 1fr; gap: 6px; }
+    .proof-row, .del-row { grid-template-columns: 1fr; gap: 6px; }
+    .proof-metric, .del-fmt { text-align: left; }
+    .def-inner { grid-template-columns: 1fr; gap: 12px; }
+    .colophon { grid-template-columns: 1fr; }
+    .sim-grid { grid-template-columns: 1fr; }
+    .fric-row { grid-template-columns: 1fr; gap: 6px; }
+    .fric-mult { text-align: left; }
+    .page::before, .page::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">i<em>2</em>T</span>
+      <span>Software Factory · Santa Fe · 1976</span>
+    </div>
+    <div>Transformando organizaciones · Organizando transformaciones</div>
+  </header>
+
+  <div class="copper-bar">
+    <div class="bar"></div>
+    <div class="label">Catálogo de Servicios <strong>01. Arqueología de Software L2B</strong></div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Ficha de Producto · 01 de 03 · Gobernanza de Código basada en Prompts</div>
+    <h1>Arqueología<br>de <span class="accent">software</span></h1>
+    <p class="deck">Recuperamos el conocimiento funcional y técnico atrapado en sistemas legacy sin documentación. Analizamos el código, extraemos las reglas de negocio reales y generamos un backlog accionable para modernizar con certeza y sin sorpresas.</p>
+
+    <div class="badges">
+      <span class="badge">2–12 semanas según modalidad</span>
+      <span class="badge">Precio por alcance</span>
+      <span class="badge">Sin modificación del código</span>
+      <span class="badge copper">Producto en operación</span>
+      <span class="badge">Analistas i2T asistidos por IA</span>
+      <span class="badge">NDA desde el inicio</span>
+    </div>
+
+    <dl class="meta">
+      <div>
+        <dt>Modalidad</dt>
+        <dd>Proyecto único o diagnóstico express</dd>
+      </div>
+      <div>
+        <dt>Aplicable a</dt>
+        <dd>Legacy con código, scripts o doc</dd>
+      </div>
+      <div>
+        <dt>Comprador natural</dt>
+        <dd>CIO / Producción / PMO</dd>
+      </div>
+      <div>
+        <dt>Diferencial</dt>
+        <dd>Metodología L2B gobernada</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="def">
+    <div class="def-inner">
+      <div class="def-label">Definición ejecutiva</div>
+      <div class="def-text">Excavamos el sistema como si fuera un sitio arqueológico: extraemos lo que quedó enterrado —<span class="pull">reglas de negocio, lógica crítica, deuda acumulada</span>— y lo transformamos en información organizada, verificada y lista para tomar decisiones de modernización con fundamento real, no suposiciones.</div>
+    </div>
+  </div>
+
+  <!-- B01 — QUÉ ES -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">01.</div>
+      <div>
+        <h2 class="sec-title">Qué es</h2>
+        <p class="sec-subtitle">Servicio de descubrimiento estructurado para sistemas heredados.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p class="lead">No hacemos arqueología artesanal. Ejecutamos una metodología propia, llamada L2B (Legacy-to-Backlog), gobernada por una biblioteca de 18 prompts estructurados con checkpoints de calidad, trazabilidad de hipótesis y validación funcional con el cliente.</p>
+        <p>El servicio convierte un sistema legacy que solo unas pocas personas entienden en una documentación viva, en un mapa técnico y en un backlog priorizado para modernización. Es la primera puerta de entrada al sistema de Gobernanza de Código basada en Prompts: lo que descubre la arqueología es lo que después audita la auditoría, y lo que reorganiza el RAG.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B02 — QUÉ PROBLEMA RESUELVE -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">02.</div>
+      <div>
+        <h2 class="sec-title">Qué problema <span class="accent">resuelve</span></h2>
+        <p class="sec-subtitle">El dolor del que tiene un sistema crítico y no sabe qué hay adentro.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>Una organización con software propio acumula, a lo largo de años, una capa de conocimiento técnico y funcional que vive en el código, en stored procedures, en la cabeza de un par de empleados antiguos, y en ningún documento. Cuando llega el momento de modernizar, migrar a otro stack, valuar el activo o pasar una auditoría regulatoria, esa capa es invisible.</p>
+        <p>Modernizar a ciegas es caro y arriesgado. Reescribir sin saber qué hay adentro produce sistemas nuevos que funcionan distinto que los viejos. Migrar sin haber consolidado las reglas implementadas es la receta del default funcional silencioso.</p>
+        <blockquote class="pull">Lo más caro de un sistema legacy no es modernizarlo: es modernizarlo descubriendo, en producción, lo que no sabíamos que hacía.</blockquote>
+        <p>La arqueología L2B no modifica el código: lo lee, lo entiende y lo documenta. Después de un proyecto L2B, la organización tiene certidumbre sobre qué hace su sistema, qué deuda técnica acumula, qué reglas son reales y cuáles son hipótesis, y qué orden de modernización es razonable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B03 — CUÁNDO CONTRATARLO -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">03.</div>
+      <div>
+        <h2 class="sec-title">Cuándo contratarlo</h2>
+        <p class="sec-subtitle">Situaciones típicas que justifican una arqueología.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <div class="scenarios">
+          <div class="scenario">
+            <div class="icon">A</div>
+            <h4>Antes de modernizar</h4>
+            <p>Evalúan reescribir o migrar y necesitan saber exactamente qué están moviendo. Sin arqueología la modernización empieza con riesgo no acotado.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">B</div>
+            <h4>Onboarding de equipo</h4>
+            <p>Un equipo nuevo hereda el sistema y necesita comprenderlo en semanas, no años. Sin arqueología la curva de aprendizaje se paga en bugs reintroducidos.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">C</div>
+            <h4>Auditoría regulatoria</h4>
+            <p>Necesitan demostrar que conocen las reglas implementadas en sus sistemas. El catálogo de reglas L2B es trazable y firmable.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">D</div>
+            <h4>Valoración de activo</h4>
+            <p>Necesitan valuar el sistema como activo de software (M&amp;A, licitaciones, fusión de organismos). Sin documentación no hay activo, hay incertidumbre.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">E</div>
+            <h4>Persona clave por irse</h4>
+            <p>El experto que conoce el sistema se jubila, renuncia, cambia de rol. La ventana para capturar su criterio es ahora, no después.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">F</div>
+            <h4>Combinación de proveedores</h4>
+            <p>Operan un sistema que mantienen entre varios proveedores. La arqueología produce el documento maestro que vuelve compatibles los esfuerzos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B04 — CÓMO LO HACEMOS — LAS 7 FASES L2B -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">04.</div>
+      <div>
+        <h2 class="sec-title">Cómo lo <span class="accent">hacemos</span></h2>
+        <p class="sec-subtitle">Metodología L2B en 7 fases con checkpoints. Cada fase deja un artefacto.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>La metodología L2B (Legacy-to-Backlog) es propia de i2T. Está organizada en 18 fichas de prompt versionadas (L2B-0 a L2B-17) que ejecutan analistas i2T asistidos por Claude. Cada fase termina con un checkpoint de calidad documentado.</p>
+
+        <div class="phases">
+          <div class="phase-row">
+            <div class="phase-badge">FASE 0</div>
+            <div class="phase-main">
+              <strong>Setup del proyecto</strong>
+              <span>Configuración del entorno, accesos al código, definición de alcance, premisas, designación de referentes técnicos del cliente.</span>
+            </div>
+            <div class="phase-dur">Sem. 1</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 1–2</div>
+            <div class="phase-main">
+              <strong>Inventario y comprensión</strong>
+              <span>Entry points, arquitectura en capas, modelo de datos, métricas de volumen, identificación de frameworks. Cierra con checkpoint L2B-2.</span>
+            </div>
+            <div class="phase-dur">Sem. 1–3</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 3</div>
+            <div class="phase-main">
+              <strong>Extracción de reglas</strong>
+              <span>Desde código fuente, stored procedures, documentación existente y entrevistas con usuarios. Triple validación de fuentes. Cierra con checkpoint L2B-7.</span>
+            </div>
+            <div class="phase-dur">Sem. 3–5</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 4</div>
+            <div class="phase-main">
+              <strong>Consolidación</strong>
+              <span>Armonización de fuentes, resolución de contradicciones, mapeo de flujos funcionales, clasificación por nivel de confianza. Cierra con checkpoint L2B-9.</span>
+            </div>
+            <div class="phase-dur">Sem. 5–6</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 5</div>
+            <div class="phase-main">
+              <strong>Evaluación técnica</strong>
+              <span>Análisis de deuda técnica en cinco dimensiones (acoplamiento, cobertura, antigüedad, complejidad, dependencias), estimación de modernización por módulo.</span>
+            </div>
+            <div class="phase-dur">Sem. 6–7</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 6</div>
+            <div class="phase-main">
+              <strong>Validación con cliente</strong>
+              <span>Mínimo tres sesiones con Product Owner / referente funcional. Las reglas críticas se confirman o ajustan. Cierra con checkpoint L2B-13.</span>
+            </div>
+            <div class="phase-dur">Sem. 7–9</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 7</div>
+            <div class="phase-main">
+              <strong>Backlog y cierre</strong>
+              <span>Generación del backlog priorizado, presentación ejecutiva al sponsor, entrega de artefactos. Cierra con checkpoint L2B-17 y acta de transferencia.</span>
+            </div>
+            <div class="phase-dur">Sem. 9–12</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B05 — CHECKPOINTS L2B -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">05.</div>
+      <div>
+        <h2 class="sec-title">Checkpoints de calidad</h2>
+        <p class="sec-subtitle">Cinco puntos de control verificables. Si uno falla, no se avanza.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>El método no acepta avance sin checkpoint firmado. Cada uno tiene criterio de aceptación explícito y artefacto entregable. Esto es lo que diferencia una arqueología L2B de una consultoría técnica con IA.</p>
+
+        <div class="checkpoints">
+          <div class="cp-card">
+            <div class="cp-tag">L2B-2</div>
+            <div class="cp-name">Post-Inventario</div>
+            <div class="cp-desc">Entry points documentados, árbol de módulos completo, frameworks identificados, métricas cloc registradas.</div>
+          </div>
+          <div class="cp-card">
+            <div class="cp-tag">L2B-7</div>
+            <div class="cp-name">Post-Extracción</div>
+            <div class="cp-desc">Mínimo 3 fuentes ejecutadas, nivel de confianza asignado a cada regla (alta / media / baja / hipótesis).</div>
+          </div>
+          <div class="cp-card">
+            <div class="cp-tag">L2B-9</div>
+            <div class="cp-name">Post-Consolidación</div>
+            <div class="cp-desc">Cero duplicados sin resolver, contradicciones marcadas para validación, flujos funcionales mapeados.</div>
+          </div>
+          <div class="cp-card">
+            <div class="cp-tag">L2B-13</div>
+            <div class="cp-name">Post-Validación</div>
+            <div class="cp-desc">Mínimo 3 sesiones con PO realizadas, reglas críticas confirmadas o ajustadas con el cliente.</div>
+          </div>
+          <div class="cp-card">
+            <div class="cp-tag">L2B-17</div>
+            <div class="cp-name">Cierre</div>
+            <div class="cp-desc">Informe técnico y funcional aprobados, hipótesis residuales listadas, backlog entregado, acta de transferencia firmada.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B06 — PRUEBA DE USO -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">06.</div>
+      <div>
+        <h2 class="sec-title">Prueba de uso</h2>
+        <p class="sec-subtitle">Referencias verificables internas de i2T. Casos de cliente bajo NDA.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>i2T aplica L2B sobre sistemas de su propia cartera de clientes activos. Las referencias siguientes se presentan con el mínimo detalle compatible con la confidencialidad firmada. Nombres concretos, sector específico, tecnología detallada y métricas precisas pueden compartirse bajo acuerdo de confidencialidad recíproco.</p>
+
+        <div class="proof">
+          <div class="proof-row">
+            <div class="proof-name">Cliente ámbito privado</div>
+            <div class="proof-desc">Arqueología completa sobre sistema legacy en producción, con base de datos transaccional de volumen mediano y antigüedad superior a quince años. Identificación de patrones funcionales recurrentes, dossier de transición documentado, plan de modernización en ejecución conjunta.</div>
+            <div class="proof-metric">
+              <strong>Legacy 15+ años</strong>
+              Patrones identificados<br>
+              Plan en ejecución
+            </div>
+          </div>
+          <div class="proof-row">
+            <div class="proof-name">Cliente ámbito público</div>
+            <div class="proof-desc">Arqueología sobre sistema crítico con corpus documental masivo. Migración asistida a arquitectura productiva con búsqueda híbrida sobre repositorio documental catalogado. Implementación en uso operativo posterior al cierre del proyecto.</div>
+            <div class="proof-metric">
+              <strong>Sistema crítico</strong>
+              Corpus masivo<br>
+              En producción
+            </div>
+          </div>
+          <div class="proof-row">
+            <div class="proof-name">Cliente ámbito privado</div>
+            <div class="proof-desc">Arqueología sobre sistema administrativo legacy con tecnología pre-2005. Estimación detallada de horas de modernización a stack moderno, diseño de middleware de transición progresiva, backlog completo entregado para ejecución por el cliente.</div>
+            <div class="proof-metric">
+              <strong>Stack pre-2005</strong>
+              Estimación detallada<br>
+              Backlog entregado
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top: 18px; font-size: 12.5px; color: var(--ink-muted); font-style: italic;">Las referencias se presentan anonimizadas en documentación pública por compromiso de confidencialidad con los clientes. Bajo acuerdo de confidencialidad recíproco, i2T puede compartir nombres, sector específico, métricas detalladas, contactos de referencia y, cuando el cliente lo autorice, visitas de validación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B07 — QUÉ RECIBE -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">07.</div>
+      <div>
+        <h2 class="sec-title">Qué recibe el cliente</h2>
+        <p class="sec-subtitle">Seis entregables tipificados. Cada uno es verificable y queda en poder del cliente.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <div class="deliverables">
+          <div class="del-row">
+            <div class="del-num">01</div>
+            <div class="del-main"><strong>Catálogo de reglas de negocio</strong><span>Inventario completo clasificado por fuente, nivel de confianza (alta / media / baja / hipótesis) y módulo de origen. Versionable, exportable.</span></div>
+            <div class="del-fmt">PDF · Excel</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">02</div>
+            <div class="del-main"><strong>Mapa de arquitectura</strong><span>Diagrama de componentes, dependencias y flujos principales. Modelo de datos, capas, integraciones externas.</span></div>
+            <div class="del-fmt">PDF · Diagrama</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">03</div>
+            <div class="del-main"><strong>Informe de deuda técnica</strong><span>Hallazgos priorizados por severidad y esfuerzo de remediación. Cinco dimensiones evaluadas con scoring.</span></div>
+            <div class="del-fmt">PDF</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">04</div>
+            <div class="del-main"><strong>Backlog de modernización</strong><span>Historias o épicas priorizadas, listas para importar a Jira o herramienta equivalente. Estimación incluida.</span></div>
+            <div class="del-fmt">Excel · Jira</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">05</div>
+            <div class="del-main"><strong>Informe ejecutivo</strong><span>Síntesis en lenguaje de negocio con recomendación de estrategia de modernización. Diseñado para sponsor / dirección.</span></div>
+            <div class="del-fmt">PDF</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">06</div>
+            <div class="del-main"><strong>Estimación comparativa de esfuerzo</strong><span>Tres escenarios: reescritura completa, refactoring progresivo, strangler fig pattern. Con costos y plazos.</span></div>
+            <div class="del-fmt">PDF · Excel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B08 — FRICCIÓN TECNOLÓGICA -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">08.</div>
+      <div>
+        <h2 class="sec-title">Fricción tecnológica</h2>
+        <p class="sec-subtitle">Cómo varía el esfuerzo según la tecnología de origen.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>No todos los stacks se prestan igual al análisis asistido por IA. Reconocemos tres niveles de fricción tecnológica, que aplican un multiplicador al esfuerzo base.</p>
+
+        <div class="friction">
+          <div class="fric-row low">
+            <div class="fric-level">Baja · punt. 1</div>
+            <div class="fric-tech">Java moderno (Spring / Hibernate), C# / .NET, PHP 7+, Python, Node.js, Go, Ruby. Ecosistemas bien documentados, patrones estándar reconocibles con alta precisión.</div>
+            <div class="fric-mult">×1,0</div>
+          </div>
+          <div class="fric-row mid">
+            <div class="fric-level">Media · punt. 2</div>
+            <div class="fric-tech">Java antiguo pre-2005 (EJB / Struts), VB6, PowerBuilder, Delphi, PHP &lt;5, ColdFusion, Classic ASP, FoxPro. Lógica embebida en UI, documentación de ecosistema escasa.</div>
+            <div class="fric-mult">×1,4</div>
+          </div>
+          <div class="fric-row hi">
+            <div class="fric-level">Alta · punt. 3</div>
+            <div class="fric-tech">COBOL, RPG / 400, MUMPS, PL/1, Assembler, ABAP (SAP), sistemas propietarios sin texto plano estándar. Requiere preprocesamiento previo al modelo.</div>
+            <div class="fric-mult">×2,0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B09 — SIMULADOR -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">09.</div>
+      <div>
+        <h2 class="sec-title">Simulador de inversión</h2>
+        <p class="sec-subtitle">Estimá el rango referencial moviendo cuatro parámetros y la modalidad.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>Toda cotización formal parte de un dimensionamiento previo sin costo. Este simulador entrega un orden de magnitud para evaluar internamente si tiene sentido avanzar a enmarcado formal.</p>
+
+        <div class="simulator">
+          <div class="sim-header">
+            <div class="sim-title">Configurá tu proyecto</div>
+            <div class="sim-sub">Valores orientativos en ARS, mayo 2026. Equivalente en USD según paridad vigente.</div>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-controls">
+
+              <div class="ctrl">
+                <div class="ctrl-label">Líneas de código (LOC)</div>
+                <div class="opt-group">
+                  <div class="opt sel" data-group="loc" data-val="1" onclick="selectOpt(this)"><span class="opt-label">Menos de 50.000</span><span class="opt-sub">punt. 1</span></div>
+                  <div class="opt" data-group="loc" data-val="2" onclick="selectOpt(this)"><span class="opt-label">50.000 – 250.000</span><span class="opt-sub">punt. 2</span></div>
+                  <div class="opt" data-group="loc" data-val="3" onclick="selectOpt(this)"><span class="opt-label">Más de 250.000</span><span class="opt-sub">punt. 3</span></div>
+                </div>
+              </div>
+
+              <div class="ctrl">
+                <div class="ctrl-label">Módulos funcionales</div>
+                <div class="opt-group">
+                  <div class="opt sel" data-group="mod" data-val="1" onclick="selectOpt(this)"><span class="opt-label">1 a 3 módulos</span><span class="opt-sub">punt. 1</span></div>
+                  <div class="opt" data-group="mod" data-val="2" onclick="selectOpt(this)"><span class="opt-label">4 a 10 módulos</span><span class="opt-sub">punt. 2</span></div>
+                  <div class="opt" data-group="mod" data-val="3" onclick="selectOpt(this)"><span class="opt-label">Más de 10 módulos</span><span class="opt-sub">punt. 3</span></div>
+                </div>
+              </div>
+
+              <div class="ctrl">
+                <div class="ctrl-label">Tablas en base de datos</div>
+                <div class="opt-group">
+                  <div class="opt sel" data-group="db" data-val="1" onclick="selectOpt(this)"><span class="opt-label">Hasta 50 tablas</span><span class="opt-sub">punt. 1</span></div>
+                  <div class="opt" data-group="db" data-val="2" onclick="selectOpt(this)"><span class="opt-label">50 a 200 tablas</span><span class="opt-sub">punt. 2</span></div>
+                  <div class="opt" data-group="db" data-val="3" onclick="selectOpt(this)"><span class="opt-label">Más de 200 tablas</span><span class="opt-sub">punt. 3</span></div>
+                </div>
+              </div>
+
+              <div class="ctrl">
+                <div class="ctrl-label">Tecnología del legacy</div>
+                <div class="opt-group">
+                  <div class="opt sel" data-group="tec" data-val="1" onclick="selectOpt(this)"><span class="opt-label">Java/.NET/PHP/Python</span><span class="opt-sub">×1,0</span></div>
+                  <div class="opt" data-group="tec" data-val="2" onclick="selectOpt(this)"><span class="opt-label">VB6/Delphi/Java viejo</span><span class="opt-sub">×1,4</span></div>
+                  <div class="opt" data-group="tec" data-val="3" onclick="selectOpt(this)"><span class="opt-label">COBOL/RPG/ABAP</span><span class="opt-sub">×2,0</span></div>
+                </div>
+              </div>
+
+              <div class="ctrl">
+                <div class="ctrl-label">Modalidad</div>
+                <div class="opt-group dos">
+                  <div class="opt sel" data-group="modo" data-val="std" onclick="selectOpt(this)"><span class="opt-label">Proyecto completo</span><span class="opt-sub">estándar</span></div>
+                  <div class="opt" data-group="modo" data-val="exp" onclick="selectOpt(this)"><span class="opt-label">Diagnóstico express</span><span class="opt-sub">2 semanas</span></div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="sim-result">
+              <div id="level-pill" class="level-pill l1">Nivel L1 · Básico</div>
+              <div id="sim-price" class="sim-price">$ 7M – $ 11M</div>
+              <div id="sim-mod" class="sim-mod">Proyecto completo · ARS · Mayo 2026</div>
+
+              <div class="sim-table">
+                <div class="sim-table-row"><span class="lab">Puntaje tamaño</span><span id="r-size" class="val">1</span></div>
+                <div class="sim-table-row"><span class="lab">Puntaje tecnología</span><span id="r-tec" class="val">1</span></div>
+                <div class="sim-table-row"><span class="lab">Score combinado</span><span id="r-score" class="val">2</span></div>
+                <div class="sim-table-row"><span class="lab">Multiplicador fricción</span><span id="r-mult" class="val">×1,0</span></div>
+                <div class="sim-table-row"><span class="lab">Duración estimada</span><span id="r-dur" class="val">4–6 semanas</span></div>
+                <div class="sim-table-row"><span class="lab">Horas hombre ref.</span><span id="r-hh" class="val">~200 hs</span></div>
+              </div>
+
+              <div class="sim-pay">
+                <strong>Forma de pago:</strong> <span id="pay-info">40% inicio · 60% cierre</span>
+              </div>
+
+              <div class="sim-disclaimer">Valores orientativos. Toda cotización formal parte de un dimensionamiento previo sin costo. Precios a revisar cada 90 días por paridad y costos.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; padding: 18px 22px; background: var(--paper); border: 0.5px solid var(--rule); border-left: 3px solid var(--i2t-dark); border-radius: 6px;">
+          <div style="font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--i2t-dark); font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Nivel L4 · Crítico / Regulado · A cotizar</div>
+          <p style="font-size: 13px; line-height: 1.55; color: var(--ink); margin: 0;">Para organismos con más de un millón de líneas de código, múltiples proveedores históricos coexistiendo, bases de datos heredadas, procesos críticos con exigencia regulatoria múltiple, o ámbito público con auditoría externa frecuente. El simulador no acota: se cotiza con enmarcado formal y carta de intención previa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B10 — ALCANCE -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">10.</div>
+      <div>
+        <h2 class="sec-title">Alcance del servicio</h2>
+        <p class="sec-subtitle">Lo que está incluido y lo que se contrata por separado.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <div class="scope-grid">
+          <div class="scope-col inc">
+            <h5>Lo que incluye</h5>
+            <div class="scope-item">Análisis de código fuente en cualquier lenguaje del catálogo</div>
+            <div class="scope-item">Extracción de lógica en stored procedures y scripts de BD</div>
+            <div class="scope-item">Entrevistas con referentes funcionales y técnicos</div>
+            <div class="scope-item">Todos los entregables del bloque 07</div>
+            <div class="scope-item">Presentación ejecutiva al sponsor</div>
+            <div class="scope-item">Acta de cierre y transferencia de conocimiento</div>
+            <div class="scope-item">30 días de consulta posterior al cierre</div>
+          </div>
+          <div class="scope-col exc">
+            <h5>Lo que no incluye</h5>
+            <div class="scope-item">Ejecución del plan de modernización (servicio separado)</div>
+            <div class="scope-item">Desarrollo de código nuevo o refactoring</div>
+            <div class="scope-item">Migración de datos o conversión de ambientes</div>
+            <div class="scope-item">Implementación del backlog generado</div>
+            <div class="scope-item">Soporte o mantenimiento del sistema analizado</div>
+            <div class="scope-item">Licencias de modelos LLM externos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B11 — POR QUÉ LO VALE -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">11.</div>
+      <div>
+        <h2 class="sec-title">Por qué lo <span class="accent">vale</span></h2>
+        <p class="sec-subtitle">El costo de no hacerlo. Falsación, no retorno.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>No proponemos calcular retorno sobre la inversión. Proponemos algo más austero: revisar qué pasa si la arqueología no se hace.</p>
+
+        <div class="falsation">
+          <div class="stamp">FALSACIÓN</div>
+          <p><strong>Sin arqueología:</strong> la modernización empieza con riesgo no acotado. Las decisiones de reescritura o migración se toman sobre lo que se cree del sistema, no sobre lo que el sistema efectivamente hace. Los defectos funcionales aparecen en producción, después del corte.</p>
+          <p><strong>Con arqueología:</strong> antes de gastar un peso en modernizar se sabe qué hay, qué deuda tiene, qué reglas son críticas y cuáles son negociables. El proyecto de modernización empieza con backlog priorizado, no con descubrimientos.</p>
+          <div class="closing">La arqueología se paga con el primer defecto funcional evitado en producción.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B12 — CIERRE Y TRANSFERENCIA -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">12.</div>
+      <div>
+        <h2 class="sec-title">Cierre y <span class="accent">transferencia</span></h2>
+        <p class="sec-subtitle">Cómo aseguramos que el conocimiento quede en el cliente, no en i2T.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>Todo proyecto L2B cierra con un acta de transferencia formal. No es un protocolo: es la condición que vuelve sostenible el próximo paso —modernizar, migrar, auditar o valuar el sistema analizado— sin que el cliente quede dependiendo de i2T.</p>
+
+        <div class="noaula">
+          <div class="tag">Principio operativo permanente i2T</div>
+          <p class="principle">"El conocimiento se comparte o no es conocimiento, sino experiencia en experimentadores."</p>
+          <p>Al cierre del proyecto se entrega un acta de transferencia que documenta qué se aprendió sobre el sistema, qué fichas L2B fueron validadas, qué hipótesis quedaron residuales, y qué queda disponible para el resto del equipo del cliente. Esa acta no es anexo: es parte del entregable contractual.</p>
+          <p>Una arqueología que solo deja un informe es un evento. Una arqueología que deja al equipo del cliente capaz de continuar el descubrimiento por sí mismo es una práctica.</p>
+          <p style="font-size: 13px; color: var(--ink-muted); margin-top: 8px;">Internamente este principio integra el dispositivo C41 de gobernanza del aprendizaje organizacional de i2T.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div>
+      <h6>Acerca de i2T</h6>
+      <div class="text"><strong>i2T Software Factory</strong> · Santa Fe, Argentina · Fundada en 1976. Cincuenta años acompañando organizaciones del sector público y privado en la construcción y mantenimiento de sistemas que duran. ISO 9001 certificada · Partner Odoo.</div>
+    </div>
+    <div>
+      <h6>Contacto comercial</h6>
+      <div class="text">
+        Gestión de Cuentas<br>
+        <strong>Mattig</strong> · Facilitador<br>
+        +54 (342) 417-2314<br>
+        info@i2t.com.ar
+      </div>
+    </div>
+    <div>
+      <h6>Versión</h6>
+      <div class="text">
+        v1.0 · 2026<br>
+        Ficha 01 de 03<br>
+        Catálogo de Servicios<br>
+        <strong>i2T-SVC-ARQ-001</strong>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+// =================================================
+// SIMULADOR INTERACTIVO L2B
+// =================================================
+const state = { loc:1, mod:1, db:1, tec:1, modo:'std' };
+
+const PRICES = {
+  l1: { std: [7, 11],   exp: [2.2, 3.2] },
+  l2: { std: [15, 24],  exp: [4.2, 6.0] },
+  l3: { std: [30, 45],  exp: [8.0, 11.0] }
+};
+const DUR  = { l1: '4–6 semanas',  l2: '6–8 semanas',  l3: '8–12 semanas' };
+const HH   = { l1: '~200 hs',      l2: '~380 hs',      l3: '~600 hs' };
+const MULT = { 1: '×1,0', 2: '×1,4', 3: '×2,0' };
+const PAY  = {
+  l1: { std: '40% inicio · 60% cierre',                exp: '50% inicio · 50% cierre' },
+  l2: { std: '40% inicio · 30% hito · 30% cierre',     exp: '50% inicio · 50% cierre' },
+  l3: { std: '30% inicio · 40% hito · 30% cierre',     exp: '50% inicio · 50% cierre' }
+};
+
+function selectOpt(el) {
+  const g = el.dataset.group;
+  document.querySelectorAll('[data-group="' + g + '"]').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  const v = el.dataset.val;
+  if (g === 'modo') state.modo = v;
+  else state[g] = +v;
+  render();
+}
+
+function getLevel() {
+  const s = Math.max(state.loc, state.mod, state.db);
+  const t = state.tec;
+  const total = s + t;
+  if (total <= 3) return { level: 'l1', label: 'Nivel L1 · Básico',   s: s, t: t, total: total };
+  if (total === 4) return { level: 'l2', label: 'Nivel L2 · Estándar', s: s, t: t, total: total };
+  return                  { level: 'l3', label: 'Nivel L3 · Complejo', s: s, t: t, total: total };
+}
+
+function fmt(n) {
+  return Number.isInteger(n) ? n.toLocaleString('es-AR') : n.toFixed(1).replace('.', ',');
+}
+
+function render() {
+  const { level, label, s, t, total } = getLevel();
+  const m = state.modo;
+  const [pMin, pMax] = PRICES[level][m];
+
+  document.getElementById('level-pill').className = 'level-pill ' + level;
+  document.getElementById('level-pill').textContent = label;
+  document.getElementById('sim-price').textContent = '$ ' + fmt(pMin) + 'M – $ ' + fmt(pMax) + 'M';
+  document.getElementById('sim-mod').textContent = (m === 'exp' ? 'Diagnóstico express' : 'Proyecto completo') + ' · ARS · Mayo 2026';
+  document.getElementById('r-size').textContent = s;
+  document.getElementById('r-tec').textContent = t;
+  document.getElementById('r-score').textContent = total;
+  document.getElementById('r-mult').textContent = MULT[t];
+  document.getElementById('r-dur').textContent = DUR[level];
+  document.getElementById('r-hh').textContent = HH[level];
+  document.getElementById('pay-info').textContent = PAY[level][m];
+}
+
+render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha 03 — RAG de Código | i2T Software Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Sistema visual i2T — compartido con F01 y F02 */
+  :root {
+    --i2t-black:#000;--i2t-dark:#33414f;--i2t-grey01:#A6AAB3;--i2t-grey02:#DCDCDC;--i2t-grey03:#ECECEC;
+    --i2t-white:#fff;--i2t-copper01:#8B5041;--i2t-copper02:#F1A38A;
+    --ink:#111;--ink-muted:#5a5a5a;--ink-soft:#8a8a8a;
+    --paper:#fff;--paper-soft:#FAFAFA;--paper-deep:#F2F2F2;
+    --rule:#D8D8D8;--rule-soft:#ECECEC;
+    --sans:'Manrope',system-ui,-apple-system,sans-serif;
+    --mono:'JetBrains Mono',Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .page{max-width:1180px;margin:0 auto;padding:0;position:relative}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 56px 18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-muted);text-transform:uppercase;border-bottom:.5px solid var(--rule)}
+  .topbar .brand{display:flex;align-items:center;gap:18px}
+  .topbar .logo{font-family:var(--sans);font-weight:800;font-size:16px;letter-spacing:-.02em;color:var(--i2t-black);text-transform:none}
+  .topbar .logo em{color:var(--i2t-copper01);font-style:normal}
+
+  .copper-bar{display:flex;align-items:center;gap:14px;padding:14px 56px;border-bottom:.5px solid var(--rule)}
+  .copper-bar .bar{height:3px;flex:0 0 320px;background:var(--i2t-copper02)}
+  .copper-bar .label{font-family:var(--mono);font-size:10px;color:var(--ink-muted);letter-spacing:.15em;text-transform:uppercase}
+  .copper-bar .label strong{color:var(--i2t-black);font-weight:500;margin-left:8px}
+
+  .hero{padding:64px 56px 56px;position:relative;border-bottom:.5px solid var(--rule)}
+  .hero .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--i2t-copper01);margin-bottom:28px;font-weight:500}
+  .hero h1{font-family:var(--sans);font-weight:700;font-size:clamp(44px,6vw,76px);line-height:.98;letter-spacing:-.025em;margin-bottom:24px;max-width:16ch;color:var(--i2t-black)}
+  .hero h1 .accent{color:var(--i2t-copper01);font-weight:700}
+  .hero .deck{font-family:var(--sans);font-weight:300;font-size:21px;line-height:1.45;color:var(--ink);max-width:60ch;margin-bottom:36px}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:var(--paper-deep);border:.5px solid var(--rule);border-radius:100px;font-size:12px;color:var(--ink-muted);font-weight:500}
+  .badge.copper{background:rgba(241,163,138,.18);border-color:rgba(139,80,65,.35);color:var(--i2t-copper01)}
+  .badge.warn{background:rgba(51,65,79,.08);border-color:rgba(51,65,79,.35);color:var(--i2t-dark)}
+  .badge::before{content:'';width:5px;height:5px;background:currentColor;border-radius:50%;opacity:.7}
+  .hero .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:28px;border-top:.5px solid var(--rule)}
+  .hero .meta dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;font-weight:500}
+  .hero .meta dd{font-size:14px;color:var(--ink);font-weight:500}
+
+  .def{padding:36px 56px;background:var(--paper-soft);border-bottom:.5px solid var(--rule)}
+  .def-inner{display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:start}
+  .def-label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--i2t-copper01);font-weight:500;padding-top:6px}
+  .def-text{font-family:var(--sans);font-weight:400;font-size:19px;line-height:1.5;color:var(--ink);max-width:64ch}
+  .def-text .pull{color:var(--i2t-copper01);font-weight:600}
+
+  section{padding:56px 56px;border-bottom:.5px solid var(--rule);position:relative}
+  .sec-header{display:grid;grid-template-columns:100px 1fr;gap:32px;align-items:baseline;margin-bottom:36px}
+  .sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--ink-soft)}
+  .sec-title{font-family:var(--sans);font-weight:700;font-size:36px;line-height:1.05;letter-spacing:-.02em;color:var(--i2t-black)}
+  .sec-title .accent{color:var(--i2t-copper01)}
+  .sec-subtitle{margin-top:8px;font-size:14px;color:var(--ink-muted);line-height:1.5;max-width:56ch}
+  .sec-body{display:grid;grid-template-columns:100px 1fr;gap:32px}
+  .sec-body .content{max-width:72ch}
+  .sec-body p{margin-bottom:16px;font-size:15.5px;line-height:1.65;color:var(--ink)}
+  .sec-body p.lead{font-size:20px;font-weight:500;line-height:1.4;color:var(--i2t-black);margin-bottom:24px;letter-spacing:-.005em}
+
+  blockquote.pull{margin:28px 0;padding:20px 24px;background:var(--paper-soft);border-left:3px solid var(--i2t-copper01);font-family:var(--sans);font-size:19px;font-weight:500;line-height:1.4;color:var(--i2t-black);letter-spacing:-.005em}
+
+  /* ============ ARQUITECTURA 3 CAPAS — bloque distintivo F03 ============ */
+  .arch {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 20px;
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .arch-layer {
+    display: grid;
+    grid-template-columns: 140px 1fr 200px;
+    gap: 24px;
+    padding: 24px 26px;
+    background: var(--paper);
+    border-bottom: 0.5px solid var(--rule);
+    align-items: start;
+  }
+  .arch-layer:last-child { border-bottom: none; }
+  .arch-layer.A { background: var(--paper); border-left: 4px solid var(--i2t-copper01); }
+  .arch-layer.B { background: var(--paper-soft); border-left: 4px solid var(--i2t-dark); }
+  .arch-layer.C { background: var(--paper); border-left: 4px solid var(--i2t-grey01); }
+
+  .arch-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+    padding-top: 4px;
+  }
+  .arch-tag strong {
+    display: block;
+    color: var(--i2t-black);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .arch-body h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--i2t-black);
+    margin-bottom: 6px;
+    letter-spacing: -0.005em;
+  }
+  .arch-body p {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+  .arch-tech {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--i2t-copper01);
+    line-height: 1.55;
+    text-align: right;
+    padding-top: 4px;
+  }
+  .arch-tech span {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 10px;
+    margin-bottom: 4px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Diagrama de flujo de búsqueda */
+  .flow {
+    margin-top: 24px;
+    padding: 24px 26px;
+    background: var(--paper-soft);
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+  }
+  .flow-title {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .flow-step {
+    padding: 12px;
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: 6px;
+    text-align: center;
+    position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--i2t-copper01);
+    font-weight: 700;
+    font-size: 14px;
+    z-index: 2;
+  }
+  .flow-step .fs-num {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--i2t-copper01);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .flow-step .fs-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--i2t-black);
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .flow-step .fs-desc {
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  .scenarios{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+  .scenario{padding:18px 20px;background:var(--paper);border:.5px solid var(--rule);border-radius:8px}
+  .scenario .icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--i2t-grey03);border-radius:6px;margin-bottom:10px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--i2t-copper01)}
+  .scenario h4{font-size:14.5px;font-weight:600;margin-bottom:4px;color:var(--i2t-black);letter-spacing:-.005em}
+  .scenario p{font-size:13px;color:var(--ink-muted);line-height:1.5;margin:0}
+
+  /* Ejemplos de preguntas — visual distintivo */
+  .qa-examples {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .qa-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+    align-items: start;
+  }
+  .qa-q {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--i2t-black);
+    line-height: 1.55;
+    padding-right: 16px;
+    border-right: 1px dashed var(--rule);
+  }
+  .qa-q::before {
+    content: 'PREGUNTA › ';
+    font-size: 9px;
+    color: var(--i2t-copper01);
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .qa-a {
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .qa-a::before {
+    content: 'EL RAG DEVUELVE › ';
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--i2t-copper01);
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .qa-cite {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    background: rgba(241,163,138,0.2);
+    color: var(--i2t-copper01);
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 4px;
+  }
+
+  /* Fases del proyecto */
+  .phases{margin-top:20px;border-top:.5px solid var(--rule)}
+  .phase-row{display:grid;grid-template-columns:110px 1fr 120px;gap:24px;padding:18px 0;border-bottom:.5px solid var(--rule);align-items:baseline}
+  .phase-badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--i2t-copper01);font-weight:600;padding:4px 10px;background:rgba(241,163,138,.15);border-radius:4px;display:inline-block;width:fit-content}
+  .phase-main strong{display:block;font-size:15.5px;font-weight:600;color:var(--i2t-black);margin-bottom:4px;letter-spacing:-.005em}
+  .phase-main span{font-size:13.5px;color:var(--ink-muted);line-height:1.5}
+  .phase-dur{font-family:var(--mono);font-size:11px;color:var(--ink-soft);text-align:right;letter-spacing:.05em}
+
+  /* Entregables */
+  .deliverables{margin-top:12px}
+  .del-row{display:grid;grid-template-columns:36px 1fr 120px;gap:16px;padding:14px 16px;border-top:.5px solid var(--rule);align-items:baseline}
+  .del-row:last-child{border-bottom:.5px solid var(--rule)}
+  .del-num{font-family:var(--mono);font-size:11px;color:var(--i2t-copper01);letter-spacing:.08em;font-weight:500}
+  .del-main strong{display:block;font-size:14.5px;font-weight:600;color:var(--i2t-black);margin-bottom:2px;letter-spacing:-.005em}
+  .del-main span{font-size:13px;color:var(--ink-muted);line-height:1.5}
+  .del-fmt{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);text-align:right;letter-spacing:.05em}
+
+  /* Prueba de uso */
+  .proof{margin-top:12px;border-top:2px solid var(--i2t-black);border-bottom:2px solid var(--i2t-black)}
+  .proof-row{display:grid;grid-template-columns:180px 1fr 150px;gap:20px;padding:18px 0;border-bottom:.5px solid var(--rule);align-items:baseline}
+  .proof-row:last-child{border-bottom:none}
+  .proof-name{font-size:17px;font-weight:700;color:var(--i2t-black);letter-spacing:-.01em}
+  .proof-desc{font-size:13.5px;line-height:1.55;color:var(--ink)}
+  .proof-metric{font-family:var(--mono);font-size:11px;color:var(--i2t-copper01);text-align:right;letter-spacing:.05em;line-height:1.7}
+  .proof-metric strong{font-weight:600;display:block}
+
+  /* Operación continua — bloque nuevo distintivo F03 */
+  .op-models {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .op-card {
+    padding: 22px 22px;
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+    border-top: 3px solid var(--i2t-copper01);
+  }
+  .op-card .op-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--i2t-copper01);
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .op-card h5 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--i2t-black);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .op-card p {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .op-card .op-cost {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+    border-top: 0.5px solid var(--rule);
+    padding-top: 10px;
+  }
+  .op-card .op-cost strong {
+    color: var(--i2t-copper01);
+    font-weight: 600;
+  }
+
+  /* Niveles */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .level{padding:22px 20px;background:var(--paper);border:.5px solid var(--rule);border-radius:8px;position:relative}
+  .level.featured{border:2px solid var(--i2t-copper01);background:rgba(241,163,138,.06)}
+  .level .level-tag{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;font-weight:500}
+  .level.featured .level-tag{color:var(--i2t-copper01)}
+  .level h4{font-size:22px;font-weight:700;color:var(--i2t-black);margin-bottom:4px;letter-spacing:-.015em}
+  .level .price{font-family:var(--mono);font-size:13.5px;color:var(--i2t-copper01);margin-bottom:14px;font-weight:500}
+  .level .scope{font-size:13px;color:var(--ink-muted);line-height:1.5;margin-bottom:14px}
+  .level ul{list-style:none;padding:0;margin:0;border-top:.5px solid var(--rule);padding-top:12px}
+  .level li{font-size:12.5px;color:var(--ink);line-height:1.5;padding:4px 0 4px 16px;position:relative}
+  .level li::before{content:'+';position:absolute;left:0;color:var(--i2t-copper01);font-weight:600}
+
+  /* Alcance */
+  .scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .scope-col{padding:22px;background:var(--paper-soft);border:.5px solid var(--rule);border-radius:8px}
+  .scope-col.inc{border-left:3px solid var(--i2t-copper01)}
+  .scope-col.exc{border-left:3px solid var(--i2t-grey01)}
+  .scope-col h5{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+  .scope-col.inc h5{color:var(--i2t-copper01)}
+  .scope-col.exc h5{color:var(--ink-muted)}
+  .scope-item{font-size:13px;line-height:1.5;padding:5px 0 5px 16px;position:relative;color:var(--ink)}
+  .scope-col.inc .scope-item::before{content:'+';position:absolute;left:0;color:var(--i2t-copper01);font-weight:600}
+  .scope-col.exc .scope-item{color:var(--ink-muted)}
+  .scope-col.exc .scope-item::before{content:'−';position:absolute;left:0;color:var(--ink-soft)}
+
+  /* Falsación */
+  .falsation{background:var(--i2t-black);color:var(--paper);padding:36px 40px;margin-top:16px;border-radius:4px;position:relative}
+  .falsation .stamp{position:absolute;top:18px;right:24px;font-family:var(--mono);font-size:10px;color:var(--i2t-copper02);letter-spacing:.25em;font-weight:500}
+  .falsation p{font-size:18px;line-height:1.5;color:var(--paper);margin-bottom:16px;font-weight:300;max-width:64ch}
+  .falsation p:last-child{margin-bottom:0}
+  .falsation strong{color:var(--i2t-copper02);font-weight:600}
+  .falsation .closing{font-size:21px;font-weight:500;color:var(--paper);margin-top:12px;border-top:.5px solid rgba(255,255,255,.18);padding-top:20px;letter-spacing:-.01em}
+
+  /* Cierre y transferencia */
+  .noaula{margin-top:12px;padding:32px 36px;background:var(--paper-soft);border:.5px solid var(--rule);border-radius:4px;border-top:3px solid var(--i2t-copper01)}
+  .noaula .tag{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--i2t-copper01);font-weight:600;margin-bottom:18px}
+  .noaula .principle{font-family:var(--sans);font-size:22px;font-weight:600;line-height:1.35;color:var(--i2t-black);margin-bottom:18px;letter-spacing:-.01em;max-width:56ch}
+  .noaula p{font-size:14.5px;line-height:1.6;color:var(--ink);margin-bottom:12px;max-width:64ch}
+  .noaula p:last-child{margin-bottom:0}
+
+  /* Aviso de versión pre-comercial */
+  .draft-notice {
+    margin-top: 16px;
+    padding: 14px 20px;
+    background: rgba(51,65,79,0.06);
+    border-left: 3px solid var(--i2t-dark);
+    border-radius: 4px;
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .draft-notice strong {
+    color: var(--i2t-dark);
+    font-weight: 700;
+  }
+
+  /* Colofón */
+  .colophon{padding:40px 56px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;background:var(--paper-soft);border-top:2px solid var(--i2t-black)}
+  .colophon h6{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;font-weight:500}
+  .colophon .text{font-size:13px;line-height:1.55;color:var(--ink-muted)}
+  .colophon .text strong{color:var(--i2t-black);font-weight:600}
+
+  .page::before{content:'';position:absolute;top:0;bottom:0;left:18px;width:1px;background:var(--rule-soft);pointer-events:none}
+  .page::after{content:'';position:absolute;top:0;bottom:0;left:38px;width:1px;background:var(--rule-soft);pointer-events:none}
+
+  @media (max-width:880px){
+    .topbar,.copper-bar,.hero,.def,section,.colophon{padding-left:24px;padding-right:24px}
+    .topbar{flex-direction:column;align-items:flex-start;gap:8px}
+    .hero h1{font-size:42px}
+    .hero .meta{grid-template-columns:1fr 1fr}
+    .sec-header,.sec-body{grid-template-columns:1fr;gap:12px}
+    .sec-title{font-size:28px}
+    .scenarios,.scope-grid,.levels,.op-models{grid-template-columns:1fr}
+    .arch-layer{grid-template-columns:1fr;gap:8px}
+    .arch-tech{text-align:left}
+    .flow-steps{grid-template-columns:1fr;gap:18px}
+    .flow-step:not(:last-child)::after{content:'↓';right:50%;top:auto;bottom:-16px;transform:translateX(50%)}
+    .qa-row{grid-template-columns:1fr}
+    .qa-q{border-right:none;border-bottom:1px dashed var(--rule);padding-right:0;padding-bottom:12px;margin-bottom:12px}
+    .phase-row,.proof-row,.del-row{grid-template-columns:1fr;gap:6px}
+    .proof-metric,.del-fmt{text-align:left}
+    .def-inner{grid-template-columns:1fr;gap:12px}
+    .colophon{grid-template-columns:1fr}
+    .page::before,.page::after{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">i<em>2</em>T</span>
+      <span>Software Factory · Santa Fe · 1976</span>
+    </div>
+    <div>Transformando organizaciones · Organizando transformaciones</div>
+  </header>
+
+  <div class="copper-bar">
+    <div class="bar"></div>
+    <div class="label">Catálogo de Servicios <strong>03. RAG de Código — Consultable Vivo del Sistema</strong></div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Ficha de Producto · 03 de 03 · Gobernanza de Código basada en Prompts</div>
+    <h1>RAG de <span class="accent">Código</span></h1>
+    <p class="deck">Una capa consultable que entiende tu sistema y responde con trazabilidad a las fuentes. Convierte código fuente + Arqueología de Software (F01) + Auditoría basada en Prompts (F02) en un consultable vivo donde el equipo pregunta en lenguaje natural y recibe respuestas con citas verificables al artefacto original y semáforo de confianza.</p>
+
+    <div class="badges">
+      <span class="badge">6–16 semanas según alcance</span>
+      <span class="badge">Operación continua</span>
+      <span class="badge">Híbrido vector + léxico + grafo</span>
+      <span class="badge copper">Producto en operación</span>
+      <span class="badge">NDA desde el inicio</span>
+      <span class="badge warn">v0.9 · Pre-comercial</span>
+    </div>
+
+    <dl class="meta">
+      <div>
+        <dt>Modalidad</dt>
+        <dd>Implementación + operación</dd>
+      </div>
+      <div>
+        <dt>Aplicable a</dt>
+        <dd>Sistemas con Arqueología (F01) y/o Auditoría (F02) ejecutadas</dd>
+      </div>
+      <div>
+        <dt>Comprador natural</dt>
+        <dd>CIO · Producción · Sistemas</dd>
+      </div>
+      <div>
+        <dt>Diferencial</dt>
+        <dd>Capa consultable propia trazable</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="def">
+    <div class="def-inner">
+      <div class="def-label">Definición ejecutiva</div>
+      <div class="def-text">Un sistema de búsqueda híbrida y generación asistida que <span class="pull">vuelve consultable el conocimiento técnico y funcional de un sistema crítico</span>, alimentado por el código fuente, los entregables de arqueología L2B y los hallazgos de auditoría. Las preguntas se responden con respuestas trazables a las fuentes y nivel de confianza explícito. No reemplaza al equipo técnico: lo acompaña en el día a día.</div>
+    </div>
+  </div>
+
+  <!-- B01 — QUÉ ES -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">01.</div>
+      <div>
+        <h2 class="sec-title">Qué es</h2>
+        <p class="sec-subtitle">Servicio de consultabilidad estructurada sobre sistemas en operación.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p class="lead">El RAG de Código es un dispositivo de trabajo: una interfaz donde el equipo del cliente pregunta en lenguaje natural sobre el sistema —qué hace un módulo, qué se rompe si cambia una función, por qué un cliente recibió determinada respuesta—  y recibe una respuesta sintética con citas al archivo, línea o documento exacto que la respalda.</p>
+        <p>No es un agente autónomo, no toma decisiones, no escribe código por sí mismo. Es un consultable. Su valor está en eliminar las preguntas que hoy se responden con "andá a hablar con Fulano" o "buscá en el wiki que nadie actualiza", reemplazándolas por una consulta que tarda segundos y deja registro auditable.</p>
+        <p>Es la tercera ficha del catálogo i2T de Gobernanza de Código basada en Prompts. Se construye sobre los entregables de la <strong>Ficha 01 — Arqueología de Software</strong> y la <strong>Ficha 02 — Auditoría basada en Prompts</strong>. Puede contratarse sin ellas, pero su valor crece exponencialmente cuando el sistema ya tiene su corpus de conocimiento producido.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B02 — QUÉ PROBLEMA RESUELVE -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">02.</div>
+      <div>
+        <h2 class="sec-title">Qué problema <span class="accent">resuelve</span></h2>
+        <p class="sec-subtitle">El dolor de no poder preguntarle al sistema lo que el sistema sabe de sí mismo.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>Los sistemas críticos producen, a lo largo de los años, una capa de conocimiento que vive en muchos lugares: en el código (lo que el sistema efectivamente hace), en la documentación (lo que se cree que hace), en los tickets (lo que falló), en las actas de auditoría (lo que se revisó), en la cabeza de los expertos (lo que recuerdan). Cuando alguien necesita responder una pregunta operativa —¿por qué este cálculo da así?¿qué pasa si cambio este parámetro?¿cuál es la regla para descuentos corporativos?— no hay un lugar único donde mirar.</p>
+        <p>El RAG de Código resuelve la fragmentación del conocimiento operativo del sistema. No reemplaza al experto: <strong>libera al experto de responder cien veces la misma pregunta básica</strong> y deja registro de lo respondido para que la próxima vez el sistema responda solo.</p>
+        <blockquote class="pull">El RAG no piensa por el equipo. Permite que el equipo pregunte al sistema lo que el sistema sabe de sí mismo.</blockquote>
+        <p>Al estar alimentado por los entregables de la Arqueología de Software (F01) y la Auditoría basada en Prompts (F02), el RAG <strong>no inventa</strong>: lo que responde tiene fuente verificable. Si la fuente es el código fuente, cita el archivo y la línea. Si es una regla extraída por arqueología, cita la ficha L2B y su nivel de confianza. Si es un hallazgo de auditoría, cita el ciclo y el prompt que lo generó.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B03 — ARQUITECTURA DE 3 CAPAS (bloque nuevo distintivo F03) -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">03.</div>
+      <div>
+        <h2 class="sec-title">Arquitectura de <span class="accent">tres capas</span></h2>
+        <p class="sec-subtitle">Búsqueda híbrida: vector + léxico + grafo. Cada capa cubre lo que la otra no puede.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>Un RAG sobre código fuente no se construye igual que un RAG sobre normas o documentos. El código tiene estructura sintáctica, scope, herencia, llamadas indirectas, dependencias entre módulos. Por eso el i2T-RAG de Código se construye en tres capas complementarias, cada una con su técnica de indexado y de búsqueda.</p>
+
+        <div class="arch">
+          <div class="arch-layer A">
+            <div class="arch-tag">CAPA A<strong>Léxica</strong></div>
+            <div class="arch-body">
+              <h4>Código fuente indexado</h4>
+              <p>Chunking sintáctico por unidad — función, clase, método, módulo — con preservación del contexto (firma, comentarios, dependencias inmediatas). Permite preguntas sobre <em>qué hace una pieza de código</em> y devolver con cita exacta a archivo y línea.</p>
+              <p style="color: var(--i2t-dark); font-weight: 500;">Cuándo manda: preguntas operativas sobre comportamiento ("¿por qué este endpoint devuelve 403 cuando…?"), búsqueda de identificadores exactos, navegación de código.</p>
+            </div>
+            <div class="arch-tech">
+              <span>Técnica</span>
+              tree-sitter<br>
+              BM25 + bge-m3<br>
+              chunk &lt; 800 tokens
+            </div>
+          </div>
+
+          <div class="arch-layer B">
+            <div class="arch-tag">CAPA B<strong>Semántica</strong></div>
+            <div class="arch-body">
+              <h4>Entregables Arqueología + Auditoría</h4>
+              <p>Catálogo de reglas de negocio L2B, mapa de arquitectura, informe de deuda técnica, backlog de modernización, biblioteca de prompts de auditoría, hallazgos por ciclo. Indexados por unidad documental con metadatos de confianza heredados de la Arqueología de Software (alta / media / baja / hipótesis).</p>
+              <p style="color: var(--i2t-dark); font-weight: 500;">Cuándo manda: preguntas funcionales ("¿cuál es la regla de descuento para clientes corporativos?"), consultas de criterios de auditoría, búsqueda de hallazgos históricos sobre módulos.</p>
+            </div>
+            <div class="arch-tech">
+              <span>Técnica</span>
+              pgvector<br>
+              bge-m3<br>
+              chunk semántico
+            </div>
+          </div>
+
+          <div class="arch-layer C">
+            <div class="arch-tag">CAPA C<strong>Grafo</strong></div>
+            <div class="arch-body">
+              <h4>Dependencias estructurales</h4>
+              <p>Análisis estático del código que produce el grafo de llamadas (función A llama a función B), herencia (clase X extiende Y), referencias a esquema de BD (esta función toca esta tabla). Construido al ingestar el código, actualizado en cada re-indexación.</p>
+              <p style="color: var(--i2t-dark); font-weight: 500;">Cuándo manda: preguntas de impacto ("si cambio esta función, ¿qué se rompe?"), análisis de acoplamiento, trazabilidad entre código y datos.</p>
+            </div>
+            <div class="arch-tech">
+              <span>Técnica</span>
+              análisis estático<br>
+              grafo en Postgres<br>
+              consultas Cypher-like
+            </div>
+          </div>
+        </div>
+
+        <div class="flow">
+          <div class="flow-title">Flujo de una consulta — desde la pregunta hasta la respuesta trazable</div>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="fs-num">01</div>
+              <div class="fs-name">Pregunta del usuario</div>
+              <div class="fs-desc">Lenguaje natural en interfaz web o IDE</div>
+            </div>
+            <div class="flow-step">
+              <div class="fs-num">02</div>
+              <div class="fs-name">Ruteo a capas</div>
+              <div class="fs-desc">Clasificador decide qué capas consultar</div>
+            </div>
+            <div class="flow-step">
+              <div class="fs-num">03</div>
+              <div class="fs-name">Búsqueda híbrida</div>
+              <div class="fs-desc">Vector + léxico + grafo en paralelo</div>
+            </div>
+            <div class="flow-step">
+              <div class="fs-num">04</div>
+              <div class="fs-name">Re-ranking</div>
+              <div class="fs-desc">Por confianza + recencia + relevancia</div>
+            </div>
+            <div class="flow-step">
+              <div class="fs-num">05</div>
+              <div class="fs-name">Respuesta con citas</div>
+              <div class="fs-desc">Síntesis + fuentes + semáforo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B04 — CÓMO SE USA (ejemplos de preguntas) -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">04.</div>
+      <div>
+        <h2 class="sec-title">Cómo se <span class="accent">usa</span></h2>
+        <p class="sec-subtitle">Tres preguntas reales que un equipo le hace al RAG, con la respuesta tipo.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>El RAG se usa principalmente desde una interfaz web (similar a un chat técnico) o desde un plugin de IDE (VS Code, IntelliJ). Cada respuesta incluye texto sintético + bloque de citas con enlace directo a la fuente + semáforo de confianza basado en el origen de los datos (alta si proviene de código verificado, media si proviene de regla L2B confirmada, baja si proviene de hipótesis).</p>
+
+        <div class="qa-examples">
+          <div class="qa-row">
+            <div class="qa-q">¿Por qué cuando un cliente con descuento corporativo compra el producto X recibe siempre una factura sin IVA?</div>
+            <div class="qa-a">El descuento corporativo activa la rama del cálculo de fiscalidad que evalúa el flag <code>cliente.exento_iva</code><span class="qa-cite">FacturaService.java:148</span>. Esa rama está cubierta por la regla L2B <span class="qa-cite">REG-FIS-024</span> (confianza alta). El producto X además está en la lista de productos genéricos exentos<span class="qa-cite">PRODUCTOS_GENERICOS.xml</span>.</div>
+          </div>
+          <div class="qa-row">
+            <div class="qa-q">Si modifico la función validarDocumento(), ¿qué se rompe?</div>
+            <div class="qa-a">La función es llamada desde 7 puntos del sistema, principalmente en el flujo de alta de cliente<span class="qa-cite">grafo · 7 deps</span>. Su salida es consumida por <code>generarLegajo</code>, que tiene cobertura de tests del 12%<span class="qa-cite">deuda · L2B-9</span>. Recomendación: revisar tests de <code>ClienteController</code> antes de cambiar.</div>
+          </div>
+          <div class="qa-row">
+            <div class="qa-q">¿Cuál es la regla vigente para retención de impuestos sobre proveedores extranjeros?</div>
+            <div class="qa-a">La regla está implementada en <code>RetencionExtranjeroProcessor</code><span class="qa-cite">linea 87</span> y formalizada como <span class="qa-cite">REG-FIS-041</span>. <strong>Atención: confianza media</strong>. La regla fue inferida por arqueología pero no fue validada con PO en la última sesión<span class="qa-cite">L2B-13 pendiente</span>. Conviene verificar con el área fiscal antes de modificar.</div>
+          </div>
+        </div>
+
+        <p style="margin-top:24px;">El semáforo de confianza es el rasgo más sensible del producto. Una respuesta del RAG sin trazabilidad ni semáforo es una opinión generada; con ambos, es una <strong>evidencia consultable</strong>. La diferencia, en sistemas críticos, es la que separa un juguete de un instrumento profesional.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B05 — CUÁNDO CONTRATARLO -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">05.</div>
+      <div>
+        <h2 class="sec-title">Cuándo contratarlo</h2>
+        <p class="sec-subtitle">Situaciones típicas que justifican una capa consultable.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <div class="scenarios">
+          <div class="scenario">
+            <div class="icon">A</div>
+            <h4>Acompañar el día a día</h4>
+            <p>El equipo técnico responde repetidamente las mismas preguntas operativas sobre el sistema. Un RAG con citas las deja respondidas y trazables, liberando tiempo del experto.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">B</div>
+            <h4>Onboarding acelerado</h4>
+            <p>Ingresan desarrolladores o analistas funcionales nuevos que necesitan comprender el sistema. El RAG opera como tutor consultable; el seniority se transmite por evidencias, no por sesiones de pizarrón.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">C</div>
+            <h4>Modernización en curso</h4>
+            <p>El equipo está reescribiendo el sistema y necesita consultar permanentemente el legacy. El RAG funciona como espejo del sistema viejo durante todo el proceso de strangling.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">D</div>
+            <h4>Auditoría sostenida en el tiempo</h4>
+            <p>Combinado con la Auditoría basada en Prompts (F02), el RAG sirve como interfaz para correr la biblioteca de auditoría: el equipo de Sistemas y QA pregunta y recibe diagnósticos versionados.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">E</div>
+            <h4>Compartir conocimiento entre proveedores</h4>
+            <p>Cuando varios proveedores trabajan sobre el mismo sistema, el RAG es la fuente común. Reduce la fricción de coordinación y el riesgo de decisiones contradictorias.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">F</div>
+            <h4>Soporte a usuario funcional avanzado</h4>
+            <p>Analistas funcionales del cliente pueden consultar el RAG sin pasar por desarrollo. Reduce la carga del área técnica y empodera al área de negocio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B06 — CÓMO LO HACEMOS (7 fases) -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">06.</div>
+      <div>
+        <h2 class="sec-title">Cómo lo <span class="accent">hacemos</span></h2>
+        <p class="sec-subtitle">Implementación en siete fases. Cada una produce un artefacto verificable.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>El servicio se despliega en siete fases. Las primeras pueden acortarse cuando el cliente ya cuenta con la Arqueología de Software (F01) ejecutada — caso típico de los proyectos donde el RAG es la continuidad natural del descubrimiento.</p>
+
+        <div class="phases">
+          <div class="phase-row">
+            <div class="phase-badge">FASE 0</div>
+            <div class="phase-main"><strong>Setup e ingesta inicial</strong><span>Configuración del repositorio, accesos, definición de alcance de indexado, criterios de exclusión (módulos obsoletos, código generado).</span></div>
+            <div class="phase-dur">Sem. 1</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 1</div>
+            <div class="phase-main"><strong>Indexado Capa A — léxica</strong><span>Análisis sintáctico del código con tree-sitter, chunking por unidad, generación de embeddings bge-m3, índice BM25 paralelo, validación de cobertura.</span></div>
+            <div class="phase-dur">Sem. 2–3</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 2</div>
+            <div class="phase-main"><strong>Ingesta Capa B — semántica</strong><span>Carga de entregables de Arqueología (F01) y Auditoría (F02) si existen, o producción rápida de un corpus mínimo si no. Indexado con metadatos de confianza heredados.</span></div>
+            <div class="phase-dur">Sem. 3–4</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 3</div>
+            <div class="phase-main"><strong>Construcción Capa C — grafo</strong><span>Análisis estático del código, extracción de grafo de llamadas, herencias, referencias a BD. Almacenamiento en pgvector + tablas relacionales. Aplicable a partir del nivel L3.</span></div>
+            <div class="phase-dur">Sem. 4–5</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 4</div>
+            <div class="phase-main"><strong>Calibración del ruteo y re-ranking</strong><span>Definición de qué capas se consultan según tipo de pregunta. Ajuste de pesos. Validación con preguntas reales del equipo del cliente (golden set).</span></div>
+            <div class="phase-dur">Sem. 5–7</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 5</div>
+            <div class="phase-main"><strong>Interfaz y permisos</strong><span>Front web con sistema de permisos por usuario o rol, logs de consultas auditables, panel de administración.</span></div>
+            <div class="phase-dur">Sem. 7–10</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 6</div>
+            <div class="phase-main"><strong>Validación con golden set</strong><span>Conjunto de preguntas críticas validadas con PO. El RAG debe alcanzar umbral mínimo de respuestas correctas con cita trazable antes del lanzamiento.</span></div>
+            <div class="phase-dur">Sem. 10–12</div>
+          </div>
+          <div class="phase-row">
+            <div class="phase-badge">FASE 7</div>
+            <div class="phase-main"><strong>Lanzamiento y transferencia</strong><span>Capacitación al equipo del cliente, manual operativo, definición del modelo de operación continua (ver bloque 09), acta de transferencia.</span></div>
+            <div class="phase-dur">Sem. 12–16</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B07 — PRUEBA DE USO -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">07.</div>
+      <div>
+        <h2 class="sec-title">Prueba de uso</h2>
+        <p class="sec-subtitle">Referencias verificables internas. Casos de cliente bajo acuerdo de confidencialidad.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>i2T cuenta con dos implementaciones de RAG vertical en producción, ambas operando con clientes activos. La capa C (grafo) es la incorporación más reciente del producto, en validación.</p>
+
+        <div class="proof">
+          <div class="proof-row">
+            <div class="proof-name">Cliente ámbito privado</div>
+            <div class="proof-desc">RAG vertical sobre sistema productivo con corpus documental técnico y funcional consolidado. Búsqueda híbrida vector + léxica en operación. Equipo del cliente consulta el RAG para resolución de incidentes en horario operativo.</div>
+            <div class="proof-metric">
+              <strong>En producción</strong>
+              Vector + léxico<br>
+              Uso operativo
+            </div>
+          </div>
+          <div class="proof-row">
+            <div class="proof-name">Cliente ámbito público</div>
+            <div class="proof-desc">RAG sobre corpus crítico de gran volumen con búsqueda híbrida productiva. Implementación que combina índice vectorial con búsqueda léxica y técnicas auxiliares de recuperación. Operando con usuarios concurrentes.</div>
+            <div class="proof-metric">
+              <strong>Corpus masivo</strong>
+              Híbrido productivo<br>
+              Concurrencia real
+            </div>
+          </div>
+          <div class="proof-row">
+            <div class="proof-name">Caso interno i2T</div>
+            <div class="proof-desc">CAT-PROMPT v4.0 indexada como RAG consultable interno para desarrolladores i2T. 169 fichas estructuradas con búsqueda híbrida. Operada como instrumento diario por el equipo de producción.</div>
+            <div class="proof-metric">
+              <strong>169 fichas</strong>
+              Uso diario<br>
+              Interno verificable
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:18px;font-size:12.5px;color:var(--ink-muted);font-style:italic;">Las dos implementaciones de cliente externo operan con Capa A (léxica) y Capa B (semántica). La incorporación de Capa C (grafo de dependencias) y la formalización del producto en su versión trilogía completa están en validación con el equipo de arquitectura i2T.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B08 — QUÉ RECIBE -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">08.</div>
+      <div>
+        <h2 class="sec-title">Qué recibe el cliente</h2>
+        <p class="sec-subtitle">Siete entregables tipificados. Cada uno verificable y operable.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <div class="deliverables">
+          <div class="del-row">
+            <div class="del-num">01</div>
+            <div class="del-main"><strong>Instancia RAG operativa</strong><span>Sistema desplegado en infraestructura del cliente o de i2T (según modalidad), con índice construido y validado contra golden set.</span></div>
+            <div class="del-fmt">Servicio web</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">02</div>
+            <div class="del-main"><strong>Interfaz de consulta</strong><span>Front web responsivo con permisos por usuario o rol, logs de consultas auditables y panel de administración del corpus.</span></div>
+            <div class="del-fmt">Web · Plugin</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">03</div>
+            <div class="del-main"><strong>Pipeline de re-ingesta</strong><span>Script y/o pipeline CI/CD que reconstruye el índice cuando el código fuente o los entregables cambian. Operable por el cliente.</span></div>
+            <div class="del-fmt">Git · Docker</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">04</div>
+            <div class="del-main"><strong>Golden set de validación</strong><span>Conjunto de preguntas críticas con respuestas esperadas y citas. Permite verificar la calidad del RAG después de cualquier re-indexación.</span></div>
+            <div class="del-fmt">JSON · Excel</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">05</div>
+            <div class="del-main"><strong>Manual de operación</strong><span>Documentación de cómo operar el RAG, cómo re-indexar, cómo agregar fuentes, cómo medir calidad, cómo escalar.</span></div>
+            <div class="del-fmt">PDF · Markdown</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">06</div>
+            <div class="del-main"><strong>Capacitación al equipo del cliente</strong><span>Sendero formativo para usuarios consultores (el equipo que pregunta) y para operadores (los que mantienen el sistema). Mínimo dos personas formadas en operación.</span></div>
+            <div class="del-fmt">Presencial · Async</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">07</div>
+            <div class="del-main"><strong>Acta de transferencia y cierre</strong><span>Documento que registra qué se aprendió, qué calibraciones se hicieron, qué hipótesis quedaron residuales, qué queda disponible para el resto del equipo.</span></div>
+            <div class="del-fmt">PDF firmado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B09 — OPERACIÓN CONTINUA (bloque nuevo distintivo F03) -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">09.</div>
+      <div>
+        <h2 class="sec-title">Operación <span class="accent">continua</span></h2>
+        <p class="sec-subtitle">Un RAG no es un proyecto cerrado. El código cambia. El índice tiene que cambiar con él.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>A diferencia de la Arqueología de Software o la Auditoría basada en Prompts, que son proyectos con cierre definido, el RAG es un servicio vivo. Cuando el código fuente o los entregables cambian, el índice debe reconstruirse para no desfasarse de la realidad del sistema. La calidad del RAG decae rápidamente si esta operación no está prevista.</p>
+        <p>i2T ofrece tres modalidades de operación continua. La decisión se toma al cierre de la implementación inicial, en función de la madurez del cliente, las restricciones de infraestructura y el volumen de cambios del sistema.</p>
+
+        <div class="op-models">
+          <div class="op-card">
+            <div class="op-tag">Modalidad α · Cliente opera</div>
+            <h5>Autonomía total</h5>
+            <p>El equipo del cliente opera la re-ingesta y el monitoreo. i2T entrega el pipeline en CI/CD y capacita. Aplicable cuando el cliente tiene capacidad técnica DevOps madura.</p>
+            <div class="op-cost"><strong>Costo continuo:</strong> infraestructura del cliente. Sin abono i2T.</div>
+          </div>
+          <div class="op-card">
+            <div class="op-tag">Modalidad β · i2T opera</div>
+            <h5>Servicio gestionado</h5>
+            <p>i2T mantiene el RAG corriendo, re-indexa cuando hay cambios, monitorea calidad, escala capacidad. El cliente solo consume el servicio. Aplicable cuando el cliente prioriza no tener carga operativa.</p>
+            <div class="op-cost"><strong>Costo continuo:</strong> abono mensual i2T + infraestructura.</div>
+          </div>
+          <div class="op-card">
+            <div class="op-tag">Modalidad γ · Mixto</div>
+            <h5>Operación compartida</h5>
+            <p>El cliente opera el día a día. i2T interviene en cambios mayores: nuevas capas, modificaciones del esquema de indexado, ajustes de re-ranking, auditoría trimestral de calidad. La modalidad más frecuente.</p>
+            <div class="op-cost"><strong>Costo continuo:</strong> abono trimestral i2T + infraestructura.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B10 — NIVELES Y INVERSIÓN -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">10.</div>
+      <div>
+        <h2 class="sec-title">Niveles de inversión</h2>
+        <p class="sec-subtitle">Tres niveles según alcance del indexado y cobertura de capas, más un nivel cotizado.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>El precio se compone por alcance del indexado (cantidad de capas, volumen del corpus, cantidad de usuarios), no por hora. Toda cotización formal parte de un dimensionamiento previo sin costo para el cliente.</p>
+
+        <div class="levels">
+          <div class="level">
+            <div class="level-tag">Nivel L1 · Vista única</div>
+            <h4>RAG focal</h4>
+            <div class="price">$ 8.000.000 – $ 14.000.000 · 6–8 sem.</div>
+            <p class="scope">Una sola capa (A o B). Un sistema. Hasta 5 usuarios. Diseñado como POC institucional o caso piloto interno.</p>
+            <ul>
+              <li>1 capa (léxica o semántica)</li>
+              <li>1 sistema indexado</li>
+              <li>Hasta 5 usuarios concurrentes</li>
+              <li>Interfaz web de consulta</li>
+              <li>1 ciclo de re-ingesta asistido</li>
+            </ul>
+          </div>
+          <div class="level featured">
+            <div class="level-tag">Nivel L2 · Híbrido estándar</div>
+            <h4>RAG dual</h4>
+            <div class="price">$ 18.000.000 – $ 28.000.000 · 8–12 sem.</div>
+            <p class="scope">Dos capas (entregables + código). Un sistema. Hasta 20 usuarios. Configuración estándar para sistemas con Arqueología de Software (F01) ejecutada.</p>
+            <ul>
+              <li>2 capas (A + B)</li>
+              <li>1 sistema indexado</li>
+              <li>Hasta 20 usuarios concurrentes</li>
+              <li>Interfaz web con permisos por rol</li>
+              <li>Golden set inicial</li>
+              <li>3 meses de soporte post-lanzamiento</li>
+            </ul>
+          </div>
+          <div class="level">
+            <div class="level-tag">Nivel L3 · Trilogía</div>
+            <h4>RAG completo</h4>
+            <div class="price">$ 35.000.000 – $ 50.000.000 · 12–16 sem.</div>
+            <p class="scope">Tres capas (vector + léxico + grafo de dependencias). Un sistema. Usuarios sin tope. Para equipos técnicos con necesidad de trazabilidad profunda.</p>
+            <ul>
+              <li>3 capas (A + B + C)</li>
+              <li>Grafo de dependencias incluido</li>
+              <li>Usuarios sin tope</li>
+              <li>Golden set extendido</li>
+              <li>6 meses de soporte post-lanzamiento</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;padding:18px 22px;background:var(--paper);border:.5px solid var(--rule);border-left:3px solid var(--i2t-dark);border-radius:6px;">
+          <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--i2t-dark);font-weight:600;text-transform:uppercase;margin-bottom:6px;">Nivel L4 · Multi-sistema regulado · A cotizar</div>
+          <p style="font-size:13px;line-height:1.55;color:var(--ink);margin:0;">Para clientes con múltiples sistemas a indexar simultáneamente, ámbito público con auditoría externa frecuente, requisitos de aislamiento de datos por dominio, o infraestructura altamente regulada. El simulador no acota: se cotiza con enmarcado formal y carta de intención previa.</p>
+        </div>
+
+        <p style="margin-top:24px;font-size:12.5px;color:var(--ink-muted);font-style:italic;">Pago por hitos verificables: 30% kick-off · 30% indexado completo · 30% golden set validado · 10% cierre con acta. <strong style="color:var(--ink);font-style:normal;">La operación continua (modalidad α/β/γ) se contrata por separado al cierre de la implementación inicial.</strong> Valores en ARS orientativos, a revisar cada 90 días. No incluye licencias de modelos LLM externos ni infraestructura del cliente.</p>
+
+        <div class="draft-notice">
+          <strong>Aviso v0.9:</strong> Los valores monetarios y duraciones de esta ficha son referenciales y están sujetos a validación con el equipo de arquitectura i2T (Mariotti, Enrico) antes de uso comercial externo. La versión v1.0 con valores cerrados se publicará tras validación técnica.
+        </div>
+
+        <div class="scope-grid" style="margin-top:28px;">
+          <div class="scope-col inc">
+            <h5>Lo que incluye</h5>
+            <div class="scope-item">Análisis del corpus a indexar</div>
+            <div class="scope-item">Construcción del índice según nivel</div>
+            <div class="scope-item">Calibración con golden set</div>
+            <div class="scope-item">Interfaz web de consulta</div>
+            <div class="scope-item">Pipeline de re-ingesta</div>
+            <div class="scope-item">Manual operativo y capacitación</div>
+            <div class="scope-item">Acta de cierre y transferencia</div>
+          </div>
+          <div class="scope-col exc">
+            <h5>Lo que no incluye</h5>
+            <div class="scope-item">Operación continua posterior al cierre</div>
+            <div class="scope-item">Licencias de modelos LLM externos</div>
+            <div class="scope-item">Infraestructura cloud / on-prem del cliente</div>
+            <div class="scope-item">Integraciones a sistemas propietarios no contemplados</div>
+            <div class="scope-item">Modificación del código fuente del cliente</div>
+            <div class="scope-item">Soporte fuera de horario laboral</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B11 — POR QUÉ LO VALE -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">11.</div>
+      <div>
+        <h2 class="sec-title">Por qué lo <span class="accent">vale</span></h2>
+        <p class="sec-subtitle">El costo de no hacerlo, no el retorno de hacerlo.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>No proponemos calcular retorno sobre la inversión. Proponemos algo más austero: revisar qué pasa si la capa consultable no se construye.</p>
+
+        <div class="falsation">
+          <div class="stamp">FALSACIÓN</div>
+          <p><strong>Sin RAG:</strong> el conocimiento técnico del sistema permanece fragmentado entre código, documentación parcial, tickets y memoria de algunos expertos. Las preguntas operativas se responden por interrupción: alguien le pregunta a alguien, y la respuesta no queda registrada. Cada nueva persona vuelve a hacer las mismas preguntas. El experto se vuelve cuello de botella.</p>
+          <p><strong>Con RAG:</strong> el sistema se vuelve consultable. Las respuestas tienen citas trazables. El experto interviene en lo realmente difícil, no en lo que el sistema podría responder por sí mismo. El onboarding deja de depender de tiempo de experto disponible. La organización deja de pagar dos veces el mismo descubrimiento.</p>
+          <div class="closing">En muchas organizaciones, el RAG se justifica con el primer mes de tiempo de experto recuperado para tareas verdaderamente difíciles.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B12 — CIERRE Y TRANSFERENCIA -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">12.</div>
+      <div>
+        <h2 class="sec-title">Cierre y <span class="accent">transferencia</span></h2>
+        <p class="sec-subtitle">Cómo aseguramos que el RAG quede operable por el cliente, no dependiente de i2T.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>Todo proyecto RAG cierra con un acta de transferencia formal. No es protocolo: es la condición que vuelve sostenible la operación continua del sistema —corrida por el equipo del cliente o por i2T bajo modalidad gestionada, según la elección del cliente al cierre.</p>
+
+        <div class="noaula">
+          <div class="tag">Principio operativo permanente i2T</div>
+          <p class="principle">"El conocimiento se comparte o no es conocimiento, sino experiencia en experimentadores."</p>
+          <p>Al cierre del proyecto se entrega un acta de transferencia que documenta qué se aprendió sobre el sistema durante la implementación, qué calibraciones de ruteo y re-ranking fueron validadas, qué preguntas del golden set quedaron como casos de regresión, y qué queda disponible para el resto del equipo del cliente. Esa acta no es anexo: es parte del entregable contractual.</p>
+          <p>Un RAG que solo se entrega operativo es un sistema. Un RAG que deja al equipo del cliente capaz de mantenerlo y mejorarlo por sí mismo es una práctica.</p>
+          <p style="font-size:13px;color:var(--ink-muted);margin-top:8px;">Internamente este principio integra el dispositivo C41 de gobernanza del aprendizaje organizacional de i2T.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div>
+      <h6>Acerca de i2T</h6>
+      <div class="text"><strong>i2T Software Factory</strong> · Santa Fe, Argentina · Fundada en 1976. Cincuenta años acompañando organizaciones del sector público y privado en la construcción y mantenimiento de sistemas que duran. ISO 9001 certificada · Partner Odoo.</div>
+    </div>
+    <div>
+      <h6>Contacto comercial</h6>
+      <div class="text">
+        Gestión de Cuentas<br>
+        <strong>Mattig</strong> · Facilitador<br>
+        +54 (342) 417-2314<br>
+        info@i2t.com.ar
+      </div>
+    </div>
+    <div>
+      <h6>Versión</h6>
+      <div class="text">
+        v0.9 · 2026<br>
+        Ficha 03 de 03<br>
+        Pre-comercial · Validación pendiente<br>
+        <strong>i2T-SVC-RAG-001</strong>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

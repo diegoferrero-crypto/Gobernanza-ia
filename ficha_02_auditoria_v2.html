@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha 02 — Auditoría basada en Prompts · Equipo de Sistemas y QA | i2T Software Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     SISTEMA VISUAL i2T — extraído del brandbook v2.0
+     Paleta cromática oficial + Manrope (sustituto OFL de Mont)
+     ============================================= */
+  :root {
+    --i2t-black:    #000000;   /* i2T Black — predominante */
+    --i2t-dark:     #33414f;   /* Apoyo azul oscuro */
+    --i2t-grey01:   #A6AAB3;   /* Grey 01 */
+    --i2t-grey02:   #DCDCDC;   /* Grey 02 */
+    --i2t-grey03:   #ECECEC;   /* Grey 03 */
+    --i2t-white:    #FFFFFF;
+    --i2t-copper01: #8B5041;   /* Copper 01 — acento distintivo */
+    --i2t-copper02: #F1A38A;   /* Copper 02 — acento secundario */
+
+    --ink:          #111111;
+    --ink-muted:    #5a5a5a;
+    --ink-soft:     #8a8a8a;
+    --paper:        #FFFFFF;
+    --paper-soft:   #FAFAFA;
+    --paper-deep:   #F2F2F2;
+    --rule:         #D8D8D8;
+    --rule-soft:    #ECECEC;
+
+    --sans:  'Manrope', system-ui, -apple-system, sans-serif;
+    --mono:  'JetBrains Mono', Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ MARCO PRINCIPAL ============ */
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0;
+    position: relative;
+  }
+
+  /* ============ HEADER SUPERIOR ============ */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 56px 18px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .topbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .topbar .logo {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: var(--i2t-black);
+    text-transform: none;
+  }
+
+  .topbar .logo em {
+    color: var(--i2t-copper01);
+    font-style: normal;
+  }
+
+  /* ============ BARRA COPPER ARRIBA (leitmotif i2T) ============ */
+  .copper-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 56px;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .copper-bar .bar {
+    height: 3px;
+    flex: 0 0 320px;
+    background: var(--i2t-copper02);
+    border-radius: 0;
+  }
+  .copper-bar .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .copper-bar .label strong {
+    color: var(--i2t-black);
+    font-weight: 500;
+    margin-left: 8px;
+  }
+
+  /* ============ LÍNEAS VERTICALES (leitmotif i2T) ============ */
+  .vertical-lines {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 56px;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .vertical-lines::before,
+  .vertical-lines::after {
+    content: '';
+    position: absolute;
+    top: 80px;
+    bottom: 80px;
+    width: 1px;
+    background: var(--rule);
+  }
+  .vertical-lines::before { left: 18px; }
+  .vertical-lines::after { left: 38px; }
+
+  /* ============ HERO / PORTADA ============ */
+  .hero {
+    padding: 64px 56px 56px;
+    position: relative;
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .hero .eyebrow {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--i2t-copper01);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+    max-width: 14ch;
+    color: var(--i2t-black);
+  }
+  .hero h1 .accent {
+    color: var(--i2t-copper01);
+    font-weight: 700;
+  }
+
+  .hero .deck {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 60ch;
+    margin-bottom: 36px;
+  }
+
+  .hero .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--paper-deep);
+    border: 0.5px solid var(--rule);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .badge.copper {
+    background: rgba(241, 163, 138, 0.18);
+    border-color: rgba(139, 80, 65, 0.35);
+    color: var(--i2t-copper01);
+  }
+  .badge::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+
+  .hero .meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 0.5px solid var(--rule);
+  }
+  .hero .meta dt {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .hero .meta dd {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ============ DEFINICIÓN EJECUTIVA ============ */
+  .def {
+    padding: 36px 56px;
+    background: var(--paper-soft);
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .def-inner {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .def-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--i2t-copper01);
+    font-weight: 500;
+    padding-top: 6px;
+  }
+  .def-text {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 64ch;
+  }
+  .def-text .pull {
+    color: var(--i2t-copper01);
+    font-weight: 600;
+  }
+
+  /* ============ SECCIÓN BASE ============ */
+  section {
+    padding: 56px 56px;
+    border-bottom: 0.5px solid var(--rule);
+    position: relative;
+  }
+
+  .sec-header {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 32px;
+    align-items: baseline;
+    margin-bottom: 36px;
+  }
+
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  .sec-title {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--i2t-black);
+  }
+  .sec-title .accent {
+    color: var(--i2t-copper01);
+  }
+  .sec-subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink-muted);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+    max-width: 56ch;
+  }
+
+  .sec-body {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 32px;
+  }
+  .sec-body .margin { }
+  .sec-body .content {
+    max-width: 72ch;
+  }
+  .sec-body p {
+    margin-bottom: 16px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .sec-body p.lead {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--i2t-black);
+    margin-bottom: 24px;
+    letter-spacing: -0.005em;
+  }
+
+  /* ============ PULL QUOTE ============ */
+  blockquote.pull {
+    margin: 28px 0;
+    padding: 20px 24px;
+    background: var(--paper-soft);
+    border-left: 3px solid var(--i2t-copper01);
+    font-family: var(--sans);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--i2t-black);
+    letter-spacing: -0.005em;
+  }
+
+  /* ============ GRID DE ESCENARIOS (cuándo contratarlo) ============ */
+  .scenarios {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .scenario {
+    padding: 18px 20px;
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+  }
+  .scenario .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--i2t-grey03);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--i2t-copper01);
+  }
+  .scenario h4 {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--i2t-black);
+    letter-spacing: -0.005em;
+  }
+  .scenario p {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ============ MÉTODO (los 4 pasos) ============ */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 20px;
+    border: 0.5px solid var(--rule);
+  }
+  .method-step {
+    padding: 24px 22px;
+    border-right: 0.5px solid var(--rule);
+    border-bottom: 0.5px solid var(--rule);
+    background: var(--paper);
+  }
+  .method-step:nth-child(2n) { border-right: none; }
+  .method-step:nth-last-child(-n+2) { border-bottom: none; }
+
+  .method-step .step-num {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .method-step .step-num span {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    color: var(--i2t-copper01);
+    font-weight: 500;
+  }
+  .method-step .step-num .line {
+    flex: 1;
+    height: 1px;
+    background: var(--i2t-copper02);
+  }
+  .method-step h4 {
+    font-family: var(--sans);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--i2t-black);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .method-step p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  /* ============ ENTREGABLES ============ */
+  .deliverables {
+    margin-top: 12px;
+  }
+  .del-row {
+    display: grid;
+    grid-template-columns: 36px 1fr 120px;
+    gap: 16px;
+    padding: 14px 16px;
+    border-top: 0.5px solid var(--rule);
+    align-items: baseline;
+  }
+  .del-row:last-child { border-bottom: 0.5px solid var(--rule); }
+  .del-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--i2t-copper01);
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  .del-main strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--i2t-black);
+    margin-bottom: 2px;
+    letter-spacing: -0.005em;
+  }
+  .del-main span {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .del-fmt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    text-align: right;
+    letter-spacing: 0.05em;
+  }
+
+  /* ============ PRUEBA DE USO ============ */
+  .proof {
+    margin-top: 12px;
+    border-top: 2px solid var(--i2t-black);
+    border-bottom: 2px solid var(--i2t-black);
+  }
+  .proof-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 150px;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 0.5px solid var(--rule);
+    align-items: baseline;
+  }
+  .proof-row:last-child { border-bottom: none; }
+  .proof-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--i2t-black);
+    letter-spacing: -0.01em;
+  }
+  .proof-desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .proof-metric {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--i2t-copper01);
+    text-align: right;
+    letter-spacing: 0.05em;
+    line-height: 1.7;
+  }
+  .proof-metric strong { font-weight: 600; display: block; }
+
+  /* ============ CRONOGRAMA ============ */
+  .timeline {
+    margin-top: 16px;
+  }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 0.5px solid var(--rule);
+    align-items: baseline;
+  }
+  .tl-row:first-child { border-top: 0.5px solid var(--rule); }
+  .tl-when {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--i2t-copper01);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .tl-what strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--i2t-black);
+    margin-bottom: 4px;
+    letter-spacing: -0.005em;
+  }
+  .tl-what span {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* ============ SIMULADOR DE NIVELES ============ */
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .level {
+    padding: 22px 20px;
+    background: var(--paper);
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+    position: relative;
+  }
+  .level.featured {
+    border: 2px solid var(--i2t-copper01);
+    background: rgba(241, 163, 138, 0.06);
+  }
+  .level .level-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .level.featured .level-tag {
+    color: var(--i2t-copper01);
+  }
+  .level h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--i2t-black);
+    margin-bottom: 4px;
+    letter-spacing: -0.015em;
+  }
+  .level .price {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    color: var(--i2t-copper01);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .level .scope {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .level ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 0.5px solid var(--rule);
+    padding-top: 12px;
+  }
+  .level li {
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 4px 0 4px 16px;
+    position: relative;
+  }
+  .level li::before {
+    content: '+';
+    position: absolute;
+    left: 0;
+    color: var(--i2t-copper01);
+    font-weight: 600;
+  }
+
+  /* ============ MAPEO ISO ============ */
+  .iso-map {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .iso-card {
+    padding: 18px 20px;
+    background: var(--paper-soft);
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+  }
+  .iso-card .iso-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--i2t-copper01);
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .iso-card h5 {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--i2t-black);
+    margin-bottom: 8px;
+    letter-spacing: -0.005em;
+  }
+  .iso-card p {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ============ ALCANCE INCLUIDO / EXCLUIDO ============ */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .scope-col {
+    padding: 22px 22px;
+    background: var(--paper-soft);
+    border: 0.5px solid var(--rule);
+    border-radius: 8px;
+  }
+  .scope-col.inc { border-left: 3px solid var(--i2t-copper01); }
+  .scope-col.exc { border-left: 3px solid var(--i2t-grey01); }
+  .scope-col h5 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .scope-col.inc h5 { color: var(--i2t-copper01); }
+  .scope-col.exc h5 { color: var(--ink-muted); }
+  .scope-item {
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 5px 0 5px 16px;
+    position: relative;
+    color: var(--ink);
+  }
+  .scope-col.inc .scope-item::before {
+    content: '+';
+    position: absolute; left: 0;
+    color: var(--i2t-copper01); font-weight: 600;
+  }
+  .scope-col.exc .scope-item {
+    color: var(--ink-muted);
+  }
+  .scope-col.exc .scope-item::before {
+    content: '−';
+    position: absolute; left: 0;
+    color: var(--ink-soft);
+  }
+
+  /* ============ BLOQUE FALSACIÓN (negro) ============ */
+  .falsation {
+    background: var(--i2t-black);
+    color: var(--paper);
+    padding: 36px 40px;
+    margin-top: 16px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .falsation .stamp {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--i2t-copper02);
+    letter-spacing: 0.25em;
+    font-weight: 500;
+  }
+  .falsation p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--paper);
+    margin-bottom: 16px;
+    font-weight: 300;
+    max-width: 64ch;
+  }
+  .falsation p:last-child { margin-bottom: 0; }
+  .falsation strong {
+    color: var(--i2t-copper02);
+    font-weight: 600;
+  }
+  .falsation .closing {
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--paper);
+    margin-top: 12px;
+    border-top: 0.5px solid rgba(255,255,255,0.18);
+    padding-top: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ============ NO-AULA CIERRE ============ */
+  .noaula {
+    margin-top: 12px;
+    padding: 32px 36px;
+    background: var(--paper-soft);
+    border: 0.5px solid var(--rule);
+    border-radius: 4px;
+    border-top: 3px solid var(--i2t-copper01);
+  }
+  .noaula .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--i2t-copper01);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .noaula .principle {
+    font-family: var(--sans);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--i2t-black);
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+    max-width: 56ch;
+  }
+  .noaula p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 12px;
+    max-width: 64ch;
+  }
+  .noaula p:last-child { margin-bottom: 0; }
+
+  /* ============ COLOFÓN ============ */
+  .colophon {
+    padding: 40px 56px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 28px;
+    background: var(--paper-soft);
+    border-top: 2px solid var(--i2t-black);
+  }
+  .colophon h6 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .colophon .text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  .colophon .text strong {
+    color: var(--i2t-black);
+    font-weight: 600;
+  }
+
+  /* ============ ELEMENTOS DECORATIVOS GLOBALES ============ */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 18px;
+    width: 1px;
+    background: var(--rule-soft);
+    pointer-events: none;
+  }
+  .page::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 38px;
+    width: 1px;
+    background: var(--rule-soft);
+    pointer-events: none;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 880px) {
+    .topbar, .copper-bar, .hero, .def, section, .colophon { padding-left: 24px; padding-right: 24px; }
+    .topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .hero h1 { font-size: 42px; }
+    .hero .meta { grid-template-columns: 1fr 1fr; }
+    .sec-header, .sec-body { grid-template-columns: 1fr; gap: 12px; }
+    .sec-title { font-size: 28px; }
+    .method-grid, .scenarios, .levels, .iso-map, .scope-grid { grid-template-columns: 1fr; }
+    .method-step { border-right: none; }
+    .proof-row, .tl-row, .del-row { grid-template-columns: 1fr; gap: 6px; }
+    .proof-metric, .del-fmt { text-align: left; }
+    .def-inner { grid-template-columns: 1fr; gap: 12px; }
+    .colophon { grid-template-columns: 1fr; }
+    .page::before, .page::after { display: none; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">i<em>2</em>T</span>
+      <span>Software Factory · Santa Fe · 1976</span>
+    </div>
+    <div>Transformando organizaciones · Organizando transformaciones</div>
+  </header>
+
+  <!-- BARRA COPPER -->
+  <div class="copper-bar">
+    <div class="bar"></div>
+    <div class="label">Catálogo de Servicios <strong>02. Auditoría basada en Prompts</strong></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" style="border-bottom: 0.5px solid var(--rule); padding-top: 56px;">
+    <div class="eyebrow">Ficha de Producto · 02 de 03 · Gobernanza de Código basada en Prompts</div>
+    <h1>Auditoría<br>basada en <span class="accent">prompts</span></h1>
+    <p class="deck">Un sistema reproducible para auditar código, procesos y conformidad sin depender de la disponibilidad heroica de un experto. El conocimiento queda escrito; la auditoría se vuelve un acto que se repite, no un evento que se reza.</p>
+
+    <div class="badges">
+      <span class="badge">4–14 semanas según alcance</span>
+      <span class="badge">Pago por hitos verificables</span>
+      <span class="badge">Implementación + primer ciclo asistido</span>
+      <span class="badge copper">Producto en operación</span>
+      <span class="badge">NDA desde el inicio</span>
+    </div>
+
+    <dl class="meta">
+      <div>
+        <dt>Modalidad</dt>
+        <dd>Implementación + 1er ciclo asistido</dd>
+      </div>
+      <div>
+        <dt>Aplicable a</dt>
+        <dd>Cliente público y privado</dd>
+      </div>
+      <div>
+        <dt>Comprador natural</dt>
+        <dd>Sistemas / Calidad / QA</dd>
+      </div>
+      <div>
+        <dt>Diferencial</dt>
+        <dd>Biblioteca propia validada</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- DEFINICIÓN -->
+  <div class="def">
+    <div class="def-inner">
+      <div class="def-label">Definición ejecutiva</div>
+      <div class="def-text">Operamos auditorías de código y procesos mediante <span class="pull">una biblioteca de prompts validados</span> que ejecuta revisores humanos asistidos por IA, con resultados trazables, reproducibles y comparables en el tiempo. No es una herramienta ni un agente autónomo: es un dispositivo de trabajo.</div>
+    </div>
+  </div>
+
+  <!-- B01 — QUÉ ES -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">01.</div>
+      <div>
+        <h2 class="sec-title">Qué es</h2>
+        <p class="sec-subtitle">Una oración completa que se pueda repetir en el ascensor.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="margin"></div>
+      <div class="content">
+        <p class="lead">Cada auditoría aplica los mismos prompts, sobre los mismos puntos de control, generando los mismos formatos de hallazgo. Lo que cambia entre una auditoría y la siguiente es el objeto auditado, no el método.</p>
+        <p>El servicio se vende, opera y mejora como un producto industrial: con biblioteca versionada, manual operativo, criterios de aceptación, ciclo de mejora y formación al equipo del cliente. Lo que ofrecemos no es una consultoría que termina cuando se entrega un informe; ofrecemos un sistema que el cliente puede operar después de que i2T se va.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B02 — FAMILIAS DE AUDITORÍA (matriz de tipos) -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">02.</div>
+      <div>
+        <h2 class="sec-title">Familias de auditoría</h2>
+        <p class="sec-subtitle">Cuatro categorías que cubre el servicio. Cada una con foco, técnica y salida propias.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div></div>
+      <div class="content">
+        <p>El servicio no audita "todo" indiferenciadamente. Se contrata por familia: el cliente elige qué tipo de revisión necesita, y la biblioteca se diseña para esa familia con sus criterios propios. Una implementación puede cubrir varias familias, pero cada una se cotiza y entrega por separado.</p>
+
+        <div style="margin-top: 16px; border-top: 2px solid var(--i2t-black); border-bottom: 2px solid var(--i2t-black);">
+          <div style="display: grid; grid-template-columns: 130px 1fr 1fr 1fr; gap: 16px; padding: 12px 0; border-bottom: 0.5px solid var(--rule); font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">
+            <div>Familia</div>
+            <div>Qué revisa</div>
+            <div>Técnica dominante</div>
+            <div>Salida</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 130px 1fr 1fr 1fr; gap: 16px; padding: 16px 0; border-bottom: 0.5px solid var(--rule); align-items: baseline;">
+            <div style="font-weight: 700; font-size: 15px; color: var(--i2t-black); letter-spacing: -0.005em;">Código</div>
+            <div style="font-size: 13.5px; color: var(--ink); line-height: 1.5;">Mantenibilidad, duplicación, arquitectura, deuda técnica acumulada.</div>
+            <div style="font-size: 13px; color: var(--ink-muted); line-height: 1.5;">Análisis estático asistido + revisión humana sobre prompts de patrones críticos.</div>
+            <div style="font-size: 13px; color: var(--ink); line-height: 1.5;">Hallazgos técnicos priorizados por severidad y esfuerzo de remediación.</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 130px 1fr 1fr 1fr; gap: 16px; padding: 16px 0; border-bottom: 0.5px solid var(--rule); align-items: baseline;">
+            <div style="font-weight: 700; font-size: 15px; color: var(--i2t-black); letter-spacing: -0.005em;">Producto</div>
+            <div style="font-size: 13.5px; color: var(--ink); line-height: 1.5;">Comportamiento, regresiones, calidad funcional, experiencia.</div>
+            <div style="font-size: 13px; color: var(--ink-muted); line-height: 1.5;">Revisión de casos de uso críticos contra criterios versionados.</div>
+            <div style="font-size: 13px; color: var(--ink); line-height: 1.5;">Matriz de riesgos de release con recomendación go / no-go.</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 130px 1fr 1fr 1fr; gap: 16px; padding: 16px 0; border-bottom: 0.5px solid var(--rule); align-items: baseline;">
+            <div style="font-weight: 700; font-size: 15px; color: var(--i2t-black); letter-spacing: -0.005em;">Seguridad</div>
+            <div style="font-size: 13.5px; color: var(--ink); line-height: 1.5;">Exposición de datos, secretos, permisos, dependencias vulnerables.</div>
+            <div style="font-size: 13px; color: var(--ink-muted); line-height: 1.5;">Prompts específicos sobre OWASP, secretos hardcodeados, surface de ataque.</div>
+            <div style="font-size: 13px; color: var(--ink); line-height: 1.5;">Severidad CVSS-equivalente con plan de remediación priorizado.</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 130px 1fr 1fr 1fr; gap: 16px; padding: 16px 0; align-items: baseline;">
+            <div style="font-weight: 700; font-size: 15px; color: var(--i2t-black); letter-spacing: -0.005em;">Proceso</div>
+            <div style="font-size: 13.5px; color: var(--ink); line-height: 1.5;">Cumplimiento de pasos definidos, evidencias, trazabilidad de decisiones.</div>
+            <div style="font-size: 13px; color: var(--ink-muted); line-height: 1.5;">Revisión de logs, commits, tickets, actas contra procedimiento vigente.</div>
+            <div style="font-size: 13px; color: var(--ink); line-height: 1.5;">Brechas contra procedimiento con recomendación de acción correctiva.</div>
+          </div>
+
+
+        </div>
+
+        <p style="margin-top: 18px;">Una familia se puede contratar sola (L1 Básica) o en combinación con otras (L2 Completa combina 3 a 4; L3 Integral, 5 o más). Las familias no son excluyentes: <strong style="color: var(--i2t-copper01); font-weight: 600;">un equipo de sistemas con múltiples frentes abiertos probablemente necesita tres o cuatro simultáneamente</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B04 — QUÉ PROBLEMA RESUELVE -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">03.</div>
+      <div>
+        <h2 class="sec-title">Qué problema <span class="accent">resuelve</span></h2>
+        <p class="sec-subtitle">El dolor real del cliente, no el feature del proveedor.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="margin"></div>
+      <div class="content">
+        <p>Toda organización con software en producción enfrenta la misma asimetría: el conocimiento crítico vive en pocas cabezas. Auditar código heredado, controlar la calidad de un release, revisar que un proceso se siguió, validar que el sistema cumple los criterios internos — todo eso depende, hoy, de que una persona específica esté disponible y se acuerde de qué mirar.</p>
+        <p>Cuando esa persona se va, se enferma o se cansa, la auditoría se posterga. Cuando vuelve, el criterio aplicado el mes pasado no necesariamente es el mismo de hoy. La organización audita por episodios, no por sistema.</p>
+        <blockquote class="pull">El servicio no reemplaza al auditor humano. Reemplaza la dependencia de su memoria.</blockquote>
+        <p>La auditoría basada en prompts traduce el criterio del experto a un repositorio escrito, versionado, mejorable. Un analista menos experimentado, operando una biblioteca validada y supervisada, puede producir resultados comparables y revisables — y ambos producen resultados comparables entre sí.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B04 — CUÁNDO CONTRATARLO -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">04.</div>
+      <div>
+        <h2 class="sec-title">Cuándo contratarlo</h2>
+        <p class="sec-subtitle">Disparadores concretos de compra. Si reconoces alguno, es momento.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="margin"></div>
+      <div class="content">
+        <div class="scenarios">
+          <div class="scenario">
+            <div class="icon">A</div>
+            <h4>Release crítico inminente</h4>
+            <p>Nadie quiere liberar sin revisión profunda, pero el referente técnico está saturado. Necesitan biblioteca + revisión asistida que no dependa de una sola persona.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">B</div>
+            <h4>Equipo de QA sin criterio estandarizado</h4>
+            <p>El equipo de calidad existe pero cada miembro audita distinto. Necesitan unificar criterio en un repositorio versionado antes de que la inconsistencia genere problemas.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">C</div>
+            <h4>Equipo senior saturado o en rotación</h4>
+            <p>El criterio vive en dos o tres cabezas. Necesitan transferirlo a un repositorio operable por perfiles menos experimentados sin perder calidad.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">D</div>
+            <h4>Mantenimiento legacy en curso</h4>
+            <p>Hay que revisar miles de líneas pero nadie sabe qué mirar primero. Combina con Arqueología de Software (Arqueología de Software (F01)) para mapeo previo del sistema.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">E</div>
+            <h4>Recepción de software de terceros</h4>
+            <p>Se recibe un sistema desarrollado externamente y hay que validar que cumple los estándares internos antes de aceptar la entrega. Criterio explícito, resultado verificable.</p>
+          </div>
+          <div class="scenario">
+            <div class="icon">F</div>
+            <h4>Auditoría periódica sin método reproducible</h4>
+            <p>Se audita por episodios, no por sistema. Cada ciclo empieza desde cero. Necesitan un método que acumule, no que repita el esfuerzo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B05 — CÓMO LO HACEMOS -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">05.</div>
+      <div>
+        <h2 class="sec-title">Cómo lo <span class="accent">hacemos</span></h2>
+        <p class="sec-subtitle">El método narrado en cuatro movimientos. Cada uno deja un artefacto.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="margin"></div>
+      <div class="content">
+        <p>El servicio se despliega en cuatro movimientos. Cada uno produce un artefacto que sobrevive al ciclo, de modo que la segunda auditoría empieza donde terminó la primera, no desde cero.</p>
+
+        <div class="method-grid">
+          <div class="method-step">
+            <div class="step-num"><span>PASO 01</span><div class="line"></div></div>
+            <h4>Relevamiento del criterio</h4>
+            <p>Entrevistas dirigidas con quien hoy audita "de memoria". Se extrae qué mira, en qué orden, qué descarta, qué considera grave. Este criterio implícito se vuelve texto.</p>
+          </div>
+          <div class="method-step">
+            <div class="step-num"><span>PASO 02</span><div class="line"></div></div>
+            <h4>Diseño de la biblioteca</h4>
+            <p>Cada punto de control se traduce a una ficha de prompt: objetivo, entrada esperada, salida esperada, ejemplos de hallazgo positivo y negativo. La biblioteca se organiza por familias.</p>
+          </div>
+          <div class="method-step">
+            <div class="step-num"><span>PASO 03</span><div class="line"></div></div>
+            <h4>Validación contra historia</h4>
+            <p>Los prompts se corren sobre auditorías ya realizadas. Se comparan resultados. Se ajusta hasta que la biblioteca reproduce el criterio del experto en al menos el 85% de los casos conocidos.</p>
+          </div>
+          <div class="method-step">
+            <div class="step-num"><span>PASO 04</span><div class="line"></div></div>
+            <h4>Puesta en operación</h4>
+            <p>Se instala el ciclo de auditoría: quién corre los prompts, con qué frecuencia, sobre qué objeto, quién revisa hallazgos. Se entrega biblioteca con permisos N0–N3 y se forma al equipo.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 28px;">El criterio de aceptación es estricto: si la biblioteca no reproduce el juicio del experto, no se entrega. Lo que ofrecemos es la traducción del criterio, no su sustitución.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B06 — PRUEBA DE USO -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">06.</div>
+      <div>
+        <h2 class="sec-title">Prueba de uso</h2>
+        <p class="sec-subtitle">El método no se propone: se mostró. Tres aplicaciones sobre sistemas reales.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="margin"></div>
+      <div class="content">
+        <p>El método se aplicó sobre sistemas reales de clientes antes de ser formalizado como producto. Las tres referencias siguientes corresponden a proyectos ejecutados en organismos del ámbito público.</p>
+
+        <div class="proof">
+          <div class="proof-row">
+            <div class="proof-name">Cuentas Corrientes · Organismo público</div>
+            <div class="proof-desc">Auditoría de código del sistema de cuentas corrientes de un organismo público provincial. Análisis multicapa (frontend, backend, stored procedures) con extracción de reglas de negocio, detección de no conformidades y generación de dictamen técnico estructurado.</div>
+            <div class="proof-metric">
+              <strong>Dictamen técnico</strong>
+              Análisis multicapa<br>
+              Sistema en producción
+            </div>
+          </div>
+          <div class="proof-row">
+            <div class="proof-name">Gestión de Usuarios · Organismo público</div>
+            <div class="proof-desc">Auditoría del módulo de gestión de usuarios y permisos. Revisión de lógica de autorización, validaciones de acceso por rol, consistencia entre capas y detección de vulnerabilidades de seguridad con plan de remediación priorizado.</div>
+            <div class="proof-metric">
+              <strong>Familia seguridad</strong>
+              Roles y permisos<br>
+              Plan de remediación
+            </div>
+          </div>
+          <div class="proof-row">
+            <div class="proof-name">Calendario de Equipos (WFM) · Organismo público</div>
+            <div class="proof-desc">Auditoría del sistema de gestión de calendario de equipos para eventos periódicos (WFM). Verificación de reglas de negocio críticas de asignación y rotación, flujos de aprobación, trazabilidad de decisiones y consistencia entre la lógica implementada y los procedimientos operativos del organismo.</div>
+            <div class="proof-metric">
+              <strong>Familia proceso</strong>
+              Trazabilidad<br>
+              Flujos de aprobación
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B07 — QUÉ RECIBE EL CLIENTE -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">07.</div>
+      <div>
+        <h2 class="sec-title">Qué recibe el cliente</h2>
+        <p class="sec-subtitle">Artefactos verificables, no impresiones. Lista que se puede tachar.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="margin"></div>
+      <div class="content">
+        <div class="deliverables">
+          <div class="del-row">
+            <div class="del-num">01</div>
+            <div class="del-main"><strong>Biblioteca de prompts a medida</strong><span>Repositorio Git con fichas por familia, sistema de versionado, niveles de permiso N0–N3, ejemplos de uso. Propiedad del cliente al cierre del ciclo.</span></div>
+            <div class="del-fmt">Git · Markdown</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">02</div>
+            <div class="del-main"><strong>Manual de operación</strong><span>Documento que define quién corre qué prompt, con qué frecuencia, sobre qué objeto, y cómo se reporta. Sin este manual la biblioteca es solo texto.</span></div>
+            <div class="del-fmt">PDF · DOCX</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">03</div>
+            <div class="del-main"><strong>Capacitación al equipo del cliente</strong><span>Sendero formativo aprendizaje-en-producción para que el personal del cliente opere la biblioteca de manera autónoma. Mínimo dos personas formadas.</span></div>
+            <div class="del-fmt">Presencial · Async</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">04</div>
+            <div class="del-main"><strong>Primer ciclo de auditoría asistido</strong><span>El primer ciclo se corre en conjunto con i2T. Hallazgos, formatos de reporte, criterios de severidad: todo se calibra sobre auditoría real, no sobre simulación.</span></div>
+            <div class="del-fmt">PDF · Excel</div>
+          </div>
+          <div class="del-row">
+            <div class="del-num">05</div>
+            <div class="del-main"><strong>Acta de transferencia y cierre</strong><span>Documento que registra qué se aprendió, qué prompts se validaron, qué errores se vivieron, qué queda disponible para el resto del equipo.</span></div>
+            <div class="del-fmt">PDF firmado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B08 — CÓMO SE ENTREGA -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">08.</div>
+      <div>
+        <h2 class="sec-title">Cómo se <span class="accent">entrega</span></h2>
+        <p class="sec-subtitle">Ciclo estándar: 10 a 14 semanas. Gobernanza Factory Loop.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="margin"></div>
+      <div class="content">
+        <p>Duración según volumen y complejidad del criterio a relevar. Gobernanza i2T tipo Factory Loop: una reunión semanal de avance, una mensual de revisión por la dirección.</p>
+
+        <div class="timeline">
+          <div class="tl-row">
+            <div class="tl-when">SEM 01–02</div>
+            <div class="tl-what"><strong>Enmarcado y kick-off</strong><span>Acuerdo de alcance, designación de referentes técnicos por ambas partes, accesos, marco de confidencialidad.</span></div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-when">SEM 03–05</div>
+            <div class="tl-what"><strong>Relevamiento del criterio</strong><span>Entrevistas dirigidas, observación de auditorías en curso, recolección de hallazgos históricos.</span></div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-when">SEM 06–09</div>
+            <div class="tl-what"><strong>Diseño y validación de biblioteca</strong><span>Construcción iterativa, validación contra historia, ajuste hasta cumplir umbral de coincidencia con el criterio del experto.</span></div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-when">SEM 10–12</div>
+            <div class="tl-what"><strong>Primer ciclo asistido</strong><span>Auditoría real corrida en conjunto. Calibración final sobre el caso vivo. Reporte de hallazgos en formato definitivo.</span></div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-when">SEM 13–14</div>
+            <div class="tl-what"><strong>Transferencia y cierre</strong><span>Capacitación final, entrega de biblioteca y manual, acta de cierre y transferencia de conocimiento al equipo del cliente.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B09 — NIVELES Y PRECIO -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">09.</div>
+      <div>
+        <h2 class="sec-title">Niveles y referencia de inversión</h2>
+        <p class="sec-subtitle">Tres niveles según complejidad del sistema y alcance de familias. Rangos en ARS sujetos a enmarcado.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="margin"></div>
+      <div class="content">
+        <p>El precio se compone por alcance del criterio a relevar (cantidad de familias, volumen del sistema, cantidad de puntos de control), no por hora. Se cotiza una vez completado el enmarcado, que no tiene costo para el cliente.</p>
+
+        <div class="levels">
+          <div class="level">
+            <div class="level-tag">Nivel L1 · Básica</div>
+            <h4>Auditoría focalizada</h4>
+            <div class="price">$ 7.000.000 – $ 10.000.000 · 4–6 sem.</div>
+            <p class="scope">Sistema de baja complejidad. Una o dos familias de prompts. Un objeto auditado concreto.</p>
+            <ul>
+              <li>1–2 familias (ej. código + seguridad)</li>
+              <li>~25 fichas validadas</li>
+              <li>1 ciclo asistido</li>
+              <li>1 persona formada</li>
+            </ul>
+          </div>
+          <div class="level featured">
+            <div class="level-tag">Nivel L2 · Completa</div>
+            <h4>Auditoría completa</h4>
+            <div class="price">$ 15.000.000 – $ 20.000.000 · 8–10 sem.</div>
+            <p class="scope">Sistema de complejidad media. Tres a cuatro familias. Cobertura típica de un equipo de Sistemas o QA.</p>
+            <ul>
+              <li>3–4 familias</li>
+              <li>~80 fichas validadas</li>
+              <li>1 ciclo asistido</li>
+              <li>2 personas formadas</li>
+              <li>3 meses de soporte post-ciclo</li>
+            </ul>
+          </div>
+          <div class="level">
+            <div class="level-tag">Nivel L3 · Integral</div>
+            <h4>Auditoría integral</h4>
+            <div class="price">$ 30.000.000 – $ 38.000.000 · 10–14 sem.</div>
+            <p class="scope">Sistema de alta complejidad, multicapa, con múltiples módulos y equipos involucrados.</p>
+            <ul>
+              <li>5+ familias</li>
+              <li>~150 fichas validadas</li>
+              <li>2 ciclos asistidos</li>
+              <li>Equipo ampliado del cliente</li>
+              <li>Comité de cierre ejecutivo</li>
+              <li>6 meses de soporte post-ciclo</li>
+            </ul>
+          </div>
+        </div>
+
+        <p style="margin-top: 24px; font-size: 12.5px; color: var(--ink-muted); font-style: italic;">Pago por hitos verificables: 30% kick-off · 40% biblioteca validada · 30% cierre con acta. Valores en ARS orientativos, a revisar cada 90 días según variación de costos. <strong style="color: var(--ink); font-style: normal;">Ciclos recurrentes posteriores al primero se contratan por separado.</strong> No incluye licencias de modelos LLM externos ni infraestructura del cliente.</p>
+
+        <div class="scope-grid" style="margin-top: 28px;">
+          <div class="scope-col inc">
+            <h5>Lo que incluye</h5>
+            <div class="scope-item">Relevamiento y diseño de biblioteca</div>
+            <div class="scope-item">Validación contra historia</div>
+            <div class="scope-item">Manual de operación</div>
+            <div class="scope-item">Capacitación del personal indicado</div>
+            <div class="scope-item">Primer ciclo asistido</div>
+            <div class="scope-item">Acta de cierre y transferencia de conocimiento</div>
+          </div>
+          <div class="scope-col exc">
+            <h5>Lo que no incluye</h5>
+            <div class="scope-item">Licencias de modelos LLM externos</div>
+            <div class="scope-item">Infraestructura del cliente</div>
+            <div class="scope-item">Ciclos posteriores al primero</div>
+            <div class="scope-item">Ampliaciones de alcance posteriores</div>
+            <div class="scope-item">Integración con sistemas de tickets externos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B10 — POR QUÉ LO VALE -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">10.</div>
+      <div>
+        <h2 class="sec-title">Por qué lo <span class="accent">vale</span></h2>
+        <p class="sec-subtitle">El costo de no hacerlo, no el retorno de hacerlo.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="margin"></div>
+      <div class="content">
+        <p>No proponemos calcular retorno sobre la inversión. Proponemos algo más austero: revisar qué pasa si la biblioteca no se construye.</p>
+
+        <div class="falsation">
+          <div class="stamp">FALSACIÓN</div>
+          <p><strong>Sin biblioteca:</strong> la auditoría depende de la disponibilidad y memoria de una persona. Cada cambio de personal pierde criterio. Cada auditoría es ligeramente distinta de la anterior. El criterio se aplica de manera inconsistente y la calidad de la auditoría varía según el revisor.</p>
+          <p><strong>Con biblioteca:</strong> la auditoría se desacopla de la persona. El criterio se versiona, se discute, se mejora. La calidad deja de depender de quién está disponible; pasa a depender del sistema. La auditoría se vuelve práctica, no evento.</p>
+          <div class="closing">En muchos equipos, el servicio se justifica con el primer release auditado sin depender del único referente técnico disponible.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B11 — CIERRE Y TRANSFERENCIA -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-num">11.</div>
+      <div>
+        <h2 class="sec-title">Cierre y <span class="accent">transferencia</span></h2>
+        <p class="sec-subtitle">Cómo aseguramos que el criterio quede en el cliente, no en i2T.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="margin"></div>
+      <div class="content">
+        <p>Todo servicio i2T cierra con un acta de transferencia formal. No es un protocolo: es la condición que vuelve sostenible la siguiente auditoría —corrida por el equipo del cliente, no por i2T.</p>
+
+        <div class="noaula">
+          <div class="tag">Principio operativo permanente i2T</div>
+          <p class="principle">"El conocimiento se comparte o no es conocimiento, sino experiencia en experimentadores."</p>
+          <p>Al cierre del proyecto se entrega un acta de transferencia que documenta qué se aprendió, qué prompts fueron validados, qué errores fueron vividos, y qué queda disponible para el resto del equipo del cliente. Esa acta no es anexo: es parte del entregable contractual.</p>
+          <p>Una auditoría que solo deja un informe es un evento. Una auditoría que deja un sistema reutilizable es una práctica.</p>
+          <p style="font-size: 13px; color: var(--ink-muted); margin-top: 8px;">Internamente este principio integra el dispositivo C41 de gobernanza del aprendizaje organizacional de i2T.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOFÓN -->
+  <footer class="colophon">
+    <div>
+      <h6>Acerca de i2T</h6>
+      <div class="text"><strong>i2T Software Factory</strong> · Santa Fe, Argentina · Fundada en 1976. Cincuenta años acompañando organizaciones del sector público y privado en la construcción y mantenimiento de sistemas que duran. ISO 9001 certificada · Partner Odoo.</div>
+    </div>
+    <div>
+      <h6>Contacto comercial</h6>
+      <div class="text">
+        Gestión de Cuentas<br>
+        <strong>Mattig</strong> · Facilitador<br>
+        +54 (342) 417-2314<br>
+        info@i2t.com.ar
+      </div>
+    </div>
+    <div>
+      <h6>Versión</h6>
+      <div class="text">
+        v1.0 · 2026<br>
+        Ficha 02 de 03<br>
+        Catálogo de Servicios<br>
+        <strong>i2T-SVC-AUD-001</strong>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

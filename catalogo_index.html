@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Servicios — Gobernanza de Código con IA | i2T Software Factory</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --i2t-black:#000;--i2t-dark:#33414f;--i2t-grey01:#A6AAB3;--i2t-grey02:#DCDCDC;--i2t-grey03:#ECECEC;
+    --i2t-copper01:#8B5041;--i2t-copper02:#F1A38A;
+    --ink:#111;--ink-muted:#5a5a5a;--ink-soft:#8a8a8a;
+    --paper:#fff;--paper-soft:#FAFAFA;--paper-deep:#F2F2F2;
+    --rule:#D8D8D8;--rule-soft:#ECECEC;
+    --sans:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .page{max-width:1180px;margin:0 auto;position:relative}
+
+  /* topbar */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 56px 18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-muted);text-transform:uppercase;border-bottom:.5px solid var(--rule)}
+  .logo{font-family:var(--sans);font-weight:800;font-size:16px;letter-spacing:-.02em;color:var(--i2t-black);text-transform:none}
+  .logo em{color:var(--i2t-copper01);font-style:normal}
+
+  /* copper bar */
+  .copper-bar{display:flex;align-items:center;gap:14px;padding:14px 56px;border-bottom:.5px solid var(--rule)}
+  .copper-bar .bar{height:3px;flex:0 0 320px;background:var(--i2t-copper02)}
+  .copper-bar .label{font-family:var(--mono);font-size:10px;color:var(--ink-muted);letter-spacing:.15em;text-transform:uppercase}
+  .copper-bar .label strong{color:var(--i2t-black);font-weight:500;margin-left:8px}
+
+  /* hero portada */
+  .hero{padding:72px 56px 60px;border-bottom:.5px solid var(--rule)}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--i2t-copper01);margin-bottom:24px;font-weight:500}
+  .hero h1{font-size:clamp(40px,5vw,68px);font-weight:700;line-height:.98;letter-spacing:-.025em;margin-bottom:20px;max-width:18ch}
+  .hero h1 em{color:var(--i2t-copper01);font-style:normal}
+  .hero .deck{font-weight:300;font-size:20px;line-height:1.5;color:var(--ink-muted);max-width:60ch;margin-bottom:40px}
+  .hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:32px;border-top:.5px solid var(--rule)}
+  .hero-meta dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+  .hero-meta dd{font-size:14px;font-weight:500}
+
+  /* intro */
+  .intro{padding:48px 56px;background:var(--paper-soft);border-bottom:.5px solid var(--rule)}
+  .intro-inner{display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:start}
+  .intro-label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--i2t-copper01);font-weight:500;padding-top:4px}
+  .intro-text{font-size:17px;line-height:1.6;color:var(--ink);max-width:68ch}
+  .intro-text strong{color:var(--i2t-copper01)}
+
+  /* grid de fichas */
+  .fichas-section{padding:64px 56px}
+  .fichas-section h2{font-size:13px;font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:36px;font-weight:500}
+  .fichas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+
+  .ficha-card{background:var(--paper);padding:36px 32px;display:flex;flex-direction:column;gap:0;transition:background .15s}
+  .ficha-card:hover{background:var(--paper-soft)}
+  .card-num{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:20px}
+  .card-title{font-size:26px;font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+  .card-title em{color:var(--i2t-copper01);font-style:normal}
+  .card-sub{font-size:13px;color:var(--ink-muted);margin-bottom:20px;line-height:1.5}
+  .card-def{font-size:14px;line-height:1.6;color:var(--ink);margin-bottom:28px;border-left:2px solid var(--i2t-copper02);padding-left:14px}
+  .card-items{list-style:none;margin-bottom:28px;display:flex;flex-direction:column;gap:6px}
+  .card-items li{font-size:13px;color:var(--ink-muted);padding-left:14px;position:relative;line-height:1.5}
+  .card-items li::before{content:'→';position:absolute;left:0;color:var(--i2t-copper01);font-size:11px}
+  .card-prices{display:flex;flex-direction:column;gap:4px;margin-bottom:28px;padding:12px 14px;background:var(--paper-deep);border-radius:4px}
+  .price-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .price-level{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .price-val{font-family:var(--mono);font-size:12px;color:var(--i2t-copper01);font-weight:500}
+  .card-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;background:var(--i2t-black);color:#fff;font-size:13px;font-weight:600;text-decoration:none;border-radius:4px;transition:background .15s;align-self:flex-start;margin-top:auto}
+  .card-btn:hover{background:var(--i2t-copper01)}
+  .card-btn span{font-size:16px;line-height:1}
+
+  /* relaciones */
+  .relations{padding:48px 56px;background:var(--paper-soft);border-top:.5px solid var(--rule);border-bottom:.5px solid var(--rule)}
+  .rel-title{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:28px;font-weight:500}
+  .rel-diagram{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;gap:0;align-items:center}
+  .rel-node{padding:20px 22px;border:1px solid var(--rule);background:var(--paper)}
+  .rel-node .rn-num{font-family:var(--mono);font-size:10px;color:var(--i2t-copper01);letter-spacing:.15em;margin-bottom:6px}
+  .rel-node .rn-name{font-size:15px;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
+  .rel-node .rn-sub{font-size:12px;color:var(--ink-muted);line-height:1.4}
+  .rel-arrow{text-align:center;color:var(--i2t-copper02);font-size:24px;font-weight:300}
+  .rel-note{grid-column:1/-1;margin-top:16px;font-size:13px;color:var(--ink-muted);line-height:1.6;padding-top:16px;border-top:.5px solid var(--rule)}
+
+  /* buyer */
+  .buyers{padding:56px 56px;border-bottom:.5px solid var(--rule)}
+  .buyers h2{font-size:36px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+  .buyers .sub{font-size:14px;color:var(--ink-muted);margin-bottom:36px}
+  .buyer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .buyer-card{padding:20px 22px;border:.5px solid var(--rule);border-radius:6px}
+  .buyer-card h4{font-size:15px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+  .buyer-card p{font-size:13px;color:var(--ink-muted);line-height:1.5}
+  .buyer-card .tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--i2t-copper01);margin-bottom:10px}
+
+  /* footer */
+  .colophon{padding:40px 56px;border-top:.5px solid var(--rule);display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+  .colophon h6{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+  .colophon .text{font-size:13px;color:var(--ink-muted);line-height:1.6}
+
+  @media(max-width:860px){
+    .topbar,.copper-bar,.hero,.intro,.fichas-section,.relations,.buyers,.colophon{padding-left:24px;padding-right:24px}
+    .fichas-grid,.buyer-grid{grid-template-columns:1fr}
+    .rel-diagram{grid-template-columns:1fr}
+    .rel-arrow{transform:rotate(90deg)}
+    .hero-meta{grid-template-columns:1fr 1fr}
+    .colophon{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo">i<em>2</em>T</span>
+      <span>Software Factory</span>
+    </div>
+    <span>Catálogo de Servicios · Gobernanza de Código con IA · 2026</span>
+  </div>
+
+  <div class="copper-bar">
+    <div class="bar"></div>
+    <div class="label">Serie de Fichas <strong>Gobernanza de Código basada en Prompts · 03 servicios</strong></div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Catálogo de Servicios i2T · Gobernanza de Código basada en Prompts</div>
+    <h1>Tres servicios.<br>Un <em>sistema</em>.</h1>
+    <p class="deck">Arqueología, Auditoría y RAG son tres fichas de un mismo dispositivo: conocer el sistema, controlarlo en el tiempo, y hacerlo consultable. Cada una tiene valor independiente. Juntas, forman la gobernanza técnica más completa disponible para equipos de sistemas.</p>
+    <dl class="hero-meta">
+      <div><dt>Audiencia</dt><dd>Referentes de áreas de sistemas</dd></div>
+      <div><dt>Sector</dt><dd>Público y privado</dd></div>
+      <div><dt>Modalidad</dt><dd>Proyecto cerrado por alcance · ARS</dd></div>
+    </dl>
+  </section>
+
+  <div class="intro">
+    <div class="intro-inner">
+      <div class="intro-label">Principio de diseño</div>
+      <div class="intro-text">Los tres servicios comparten una premisa: <strong>el conocimiento crítico de un sistema no puede depender de la disponibilidad de una persona</strong>. La Arqueología lo extrae y lo documenta. La Auditoría lo controla y lo versiona. El RAG lo vuelve consultable y trazable. Cada uno puede contratarse por separado; el valor se multiplica cuando se acumulan.</div>
+    </div>
+  </div>
+
+  <section class="fichas-section">
+    <h2>Las tres fichas del catálogo</h2>
+    <div class="fichas-grid">
+
+      <!-- FICHA 01 -->
+      <div class="ficha-card">
+        <div class="card-num">Ficha 01 · i2T-SVC-ARQ-001</div>
+        <div class="card-title">Arqueología<br>de <em>Software</em></div>
+        <div class="card-sub">Metodología L2B · Legacy-to-Backlog</div>
+        <div class="card-def">Extraemos las reglas de negocio, la lógica crítica y la deuda acumulada de sistemas sin documentación, y los convertimos en un backlog accionable.</div>
+        <ul class="card-items">
+          <li>Catálogo de reglas de negocio verificadas</li>
+          <li>Mapa de arquitectura y dependencias</li>
+          <li>Informe de deuda técnica priorizado</li>
+          <li>Backlog de modernización listo para ejecutar</li>
+          <li>Informe ejecutivo y estimación de esfuerzo</li>
+        </ul>
+        <div class="card-prices">
+          <div class="price-row"><span class="price-level">L1 · Básico</span><span class="price-val">$ 7M – $ 11M</span></div>
+          <div class="price-row"><span class="price-level">L2 · Estándar</span><span class="price-val">$ 15M – $ 22M</span></div>
+          <div class="price-row"><span class="price-level">L3 · Complejo</span><span class="price-val">$ 30M – $ 40M</span></div>
+        </div>
+        <a href="ficha_01_arqueologia_v2.html" class="card-btn">Ver ficha completa <span>→</span></a>
+      </div>
+
+      <!-- FICHA 02 -->
+      <div class="ficha-card">
+        <div class="card-num">Ficha 02 · i2T-SVC-AUD-001</div>
+        <div class="card-title">Auditoría<br>basada en <em>Prompts</em></div>
+        <div class="card-sub">Biblioteca versionada · Factory Loop</div>
+        <div class="card-def">Construimos una biblioteca de prompts de auditoría que desacopla el criterio técnico de la persona que lo aplica, haciéndolo reproducible y mejorable.</div>
+        <ul class="card-items">
+          <li>Biblioteca de prompts a medida por familia</li>
+          <li>Manual de operación para el equipo del cliente</li>
+          <li>Primer ciclo de auditoría asistido</li>
+          <li>Capacitación del equipo de sistemas y QA</li>
+          <li>Acta de transferencia y criterios versionados</li>
+        </ul>
+        <div class="card-prices">
+          <div class="price-row"><span class="price-level">L1 · Básica</span><span class="price-val">$ 7M – $ 10M</span></div>
+          <div class="price-row"><span class="price-level">L2 · Completa</span><span class="price-val">$ 15M – $ 20M</span></div>
+          <div class="price-row"><span class="price-level">L3 · Integral</span><span class="price-val">$ 30M – $ 38M</span></div>
+        </div>
+        <a href="ficha_02_auditoria_v2.html" class="card-btn">Ver ficha completa <span>→</span></a>
+      </div>
+
+      <!-- FICHA 03 -->
+      <div class="ficha-card">
+        <div class="card-num">Ficha 03 · i2T-SVC-RAG-001</div>
+        <div class="card-title">RAG<br>de <em>Código</em></div>
+        <div class="card-sub">Búsqueda híbrida · Tres capas · v0.9</div>
+        <div class="card-def">Una capa consultable que entiende el sistema y responde con trazabilidad. El equipo pregunta en lenguaje natural y recibe respuestas con citas verificables al código fuente y al corpus de conocimiento.</div>
+        <ul class="card-items">
+          <li>Instancia RAG operativa (vector + léxico + grafo)</li>
+          <li>Interfaz web con permisos por rol</li>
+          <li>Pipeline de re-ingesta para actualizaciones</li>
+          <li>Golden set de validación de calidad</li>
+          <li>Manual operativo y capacitación del equipo</li>
+        </ul>
+        <div class="card-prices">
+          <div class="price-row"><span class="price-level">L1 · Vista única</span><span class="price-val">$ 8M – $ 14M</span></div>
+          <div class="price-row"><span class="price-level">L2 · Híbrido</span><span class="price-val">$ 18M – $ 28M</span></div>
+          <div class="price-row"><span class="price-level">L3 · Trilogía</span><span class="price-val">$ 35M – $ 50M</span></div>
+        </div>
+        <a href="ficha_03_rag_v2.html" class="card-btn">Ver ficha completa <span>→</span></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Relaciones entre servicios -->
+  <section class="relations">
+    <div class="rel-title">Cómo se articulan los tres servicios</div>
+    <div class="rel-diagram">
+      <div class="rel-node">
+        <div class="rn-num">F01</div>
+        <div class="rn-name">Arqueología de Software</div>
+        <div class="rn-sub">Produce el corpus: catálogo de reglas, mapa de arquitectura, backlog. Es el punto de entrada natural para sistemas sin documentación.</div>
+      </div>
+      <div class="rel-arrow">→</div>
+      <div class="rel-node">
+        <div class="rn-num">F02</div>
+        <div class="rn-name">Auditoría basada en Prompts</div>
+        <div class="rn-sub">Controla el sistema en el tiempo. Usa los entregables de F01 como criterio base. Produce la biblioteca de prompts y los hallazgos auditados.</div>
+      </div>
+      <div class="rel-arrow">→</div>
+      <div class="rel-node">
+        <div class="rn-num">F03</div>
+        <div class="rn-name">RAG de Código</div>
+        <div class="rn-sub">Vuelve consultable el conocimiento acumulado por F01 y F02. El equipo pregunta; el sistema responde con citas trazables al origen.</div>
+      </div>
+    </div>
+    <div class="rel-note">Cada ficha puede contratarse de forma independiente. F01 acorta significativamente el setup de F02 y F03. F03 sin F01 ni F02 es posible pero parte de un corpus mínimo construido en la misma implementación. La secuencia F01 → F02 → F03 representa la trayectoria de madurez completa.</div>
+  </section>
+
+  <!-- Compradores naturales -->
+  <section class="buyers">
+    <h2>¿A quién está dirigido?</h2>
+    <div class="sub">Referentes de áreas de sistemas en organizaciones del sector público y privado con software en producción.</div>
+    <div class="buyer-grid">
+      <div class="buyer-card">
+        <div class="tag">Perfil A</div>
+        <h4>Líder técnico / Jefe de sistemas</h4>
+        <p>Tiene un sistema crítico que nadie entiende del todo. Necesita documentar, controlar y hacer consultable el conocimiento antes de que el equipo rote.</p>
+      </div>
+      <div class="buyer-card">
+        <div class="tag">Perfil B</div>
+        <h4>Responsable de calidad / QA</h4>
+        <p>Audita con criterio variable según quién esté disponible. Necesita un método reproducible que no dependa de la memoria de nadie.</p>
+      </div>
+      <div class="buyer-card">
+        <div class="tag">Perfil C</div>
+        <h4>CIO / Director de tecnología</h4>
+        <p>Está evaluando modernizar, tercerizar o integrar un sistema. Necesita saber exactamente qué tiene antes de tomar la decisión.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div>
+      <h6>Acerca de i2T</h6>
+      <div class="text"><strong>i2T Software Factory</strong> · Santa Fe, Argentina · Fundada en 1976. Cincuenta años acompañando organizaciones del sector público y privado en la construcción y mantenimiento de sistemas que duran. ISO 9001 certificada · Partner Odoo.</div>
+    </div>
+    <div>
+      <h6>Contacto comercial</h6>
+      <div class="text">Gestión de Cuentas<br><strong>Mattig</strong> · Facilitador<br>+54 (342) 417-2314<br>info@i2t.com.ar</div>
+    </div>
+    <div>
+      <h6>Versión</h6>
+      <div class="text">v1.0 · Mayo 2026<br>Catálogo de Servicios<br>Gobernanza de Código con IA<br><strong>i2T-CAT-GOB-001</strong></div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
